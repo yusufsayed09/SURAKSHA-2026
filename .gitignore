@@ -1,0 +1,34 @@
+node_modules
+dist
+dev-dist
+.env.local
+*.log
+
+.env
+tsconfig.tsbuildinfo
+
+# SURAKSHA Backend (ignored env, venv, caches, sqlite DB, raw downloads)
+backend/.env
+backend/.venv/
+backend/data/raw/
+backend/ml/data/raw/
+backend/ml/data/interim/
+backend/ml/data/processed/
+backend/ml/data/.mplconfig/
+backend/ml/reports/_mpl_cache/
+backend/mlruns/
+mlruns/
+*.parquet
+*.tif
+backend/*.db
+backend/*.sqlite*
+**/__pycache__/
+*.pyc
+
+
+# Local historical backup - do not upload
+backend_backup_before_population_changes/
+
+# Exclude generated database and redundant model backup
+backend/data/processed/*.db
+backend/ml/registry/landslide_susceptibility/v1.0.0/susceptibility_map_backup.geojson

@@ -1,0 +1,1225 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "wp-cell-ka-kodagu-0",
+      "properties": {
+        "id": "wp-cell-ka-kodagu-0",
+        "district": "Kodagu",
+        "population": 2918,
+        "elevationM": 1127.9521484375,
+        "slopeDeg": 9.3,
+        "riverDistanceKm": 4.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.73625,
+          12.42042
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-ka-kodagu-1",
+      "properties": {
+        "id": "wp-cell-ka-kodagu-1",
+        "district": "Kodagu",
+        "population": 2128,
+        "elevationM": 1148.782958984375,
+        "slopeDeg": 2.4,
+        "riverDistanceKm": 4.88
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.74458,
+          12.42042
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-ka-kodagu-2",
+      "properties": {
+        "id": "wp-cell-ka-kodagu-2",
+        "district": "Kodagu",
+        "population": 2117,
+        "elevationM": 917.7586059570312,
+        "slopeDeg": 6.3,
+        "riverDistanceKm": 8.88
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.80292,
+          12.19542
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-ka-kodagu-3",
+      "properties": {
+        "id": "wp-cell-ka-kodagu-3",
+        "district": "Kodagu",
+        "population": 1710,
+        "elevationM": 1149.084228515625,
+        "slopeDeg": 4.9,
+        "riverDistanceKm": 3.61
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.73625,
+          12.42875
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-ka-kodagu-4",
+      "properties": {
+        "id": "wp-cell-ka-kodagu-4",
+        "district": "Kodagu",
+        "population": 1615,
+        "elevationM": 826.6634521484375,
+        "slopeDeg": 2.0,
+        "riverDistanceKm": 0.24
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.96125,
+          12.45375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-ka-kodagu-5",
+      "properties": {
+        "id": "wp-cell-ka-kodagu-5",
+        "district": "Kodagu",
+        "population": 1556,
+        "elevationM": 1096.9073486328125,
+        "slopeDeg": 8.4,
+        "riverDistanceKm": 6.97
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.85292,
+          12.59542
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-ka-kodagu-6",
+      "properties": {
+        "id": "wp-cell-ka-kodagu-6",
+        "district": "Kodagu",
+        "population": 1528,
+        "elevationM": 834.0140991210938,
+        "slopeDeg": 1.9,
+        "riverDistanceKm": 2.45
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.92792,
+          12.18708
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-ka-kodagu-7",
+      "properties": {
+        "id": "wp-cell-ka-kodagu-7",
+        "district": "Kodagu",
+        "population": 1512,
+        "elevationM": 1086.3779296875,
+        "slopeDeg": 1.6,
+        "riverDistanceKm": 6.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.84458,
+          12.59542
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-ka-kodagu-8",
+      "properties": {
+        "id": "wp-cell-ka-kodagu-8",
+        "district": "Kodagu",
+        "population": 1483,
+        "elevationM": 829.6017456054688,
+        "slopeDeg": 2.5,
+        "riverDistanceKm": 0.75
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.96125,
+          12.46208
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-ka-kodagu-9",
+      "properties": {
+        "id": "wp-cell-ka-kodagu-9",
+        "district": "Kodagu",
+        "population": 1390,
+        "elevationM": 812.0,
+        "slopeDeg": 4.4,
+        "riverDistanceKm": 0.36
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.96958,
+          12.45375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-ka-kodagu-10",
+      "properties": {
+        "id": "wp-cell-ka-kodagu-10",
+        "district": "Kodagu",
+        "population": 1239,
+        "elevationM": 1003.3717041015625,
+        "slopeDeg": 1.7,
+        "riverDistanceKm": 3.85
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.82792,
+          12.45375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-ka-kodagu-11",
+      "properties": {
+        "id": "wp-cell-ka-kodagu-11",
+        "district": "Kodagu",
+        "population": 1235,
+        "elevationM": 1122.1912841796875,
+        "slopeDeg": 2.8,
+        "riverDistanceKm": 3.02
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.72792,
+          12.42875
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-ka-kodagu-12",
+      "properties": {
+        "id": "wp-cell-ka-kodagu-12",
+        "district": "Kodagu",
+        "population": 1210,
+        "elevationM": 1129.983154296875,
+        "slopeDeg": 6.5,
+        "riverDistanceKm": 4.1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.74458,
+          12.42875
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-ka-kodagu-13",
+      "properties": {
+        "id": "wp-cell-ka-kodagu-13",
+        "district": "Kodagu",
+        "population": 1203,
+        "elevationM": 900.702392578125,
+        "slopeDeg": 14.5,
+        "riverDistanceKm": 8.23
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.80292,
+          12.20375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-ka-kodagu-14",
+      "properties": {
+        "id": "wp-cell-ka-kodagu-14",
+        "district": "Kodagu",
+        "population": 1191,
+        "elevationM": 1109.705322265625,
+        "slopeDeg": 14.8,
+        "riverDistanceKm": 5.19
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.74458,
+          12.41208
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-ka-kodagu-15",
+      "properties": {
+        "id": "wp-cell-ka-kodagu-15",
+        "district": "Kodagu",
+        "population": 1159,
+        "elevationM": 842.1561889648438,
+        "slopeDeg": 2.0,
+        "riverDistanceKm": 1.14
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.91958,
+          12.44542
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-mh-kolhapur-0",
+      "properties": {
+        "id": "wp-cell-mh-kolhapur-0",
+        "district": "Kolhapur",
+        "population": 15286,
+        "elevationM": 559.810546875,
+        "slopeDeg": 1.6,
+        "riverDistanceKm": 1.08
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.21958,
+          16.69542
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-mh-kolhapur-1",
+      "properties": {
+        "id": "wp-cell-mh-kolhapur-1",
+        "district": "Kolhapur",
+        "population": 12870,
+        "elevationM": 572.3009033203125,
+        "slopeDeg": 3.7,
+        "riverDistanceKm": 0.41
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.22792,
+          16.68708
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-mh-kolhapur-2",
+      "properties": {
+        "id": "wp-cell-mh-kolhapur-2",
+        "district": "Kolhapur",
+        "population": 12610,
+        "elevationM": 573.8304443359375,
+        "slopeDeg": 3.2,
+        "riverDistanceKm": 1.29
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.21958,
+          16.68708
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-mh-kolhapur-3",
+      "properties": {
+        "id": "wp-cell-mh-kolhapur-3",
+        "district": "Kolhapur",
+        "population": 11081,
+        "elevationM": 579.623779296875,
+        "slopeDeg": 3.8,
+        "riverDistanceKm": 1.27
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.21958,
+          16.67875
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-mh-kolhapur-4",
+      "properties": {
+        "id": "wp-cell-mh-kolhapur-4",
+        "district": "Kolhapur",
+        "population": 10672,
+        "elevationM": 564.1743774414062,
+        "slopeDeg": 1.6,
+        "riverDistanceKm": 0.94
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.22792,
+          16.67875
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-mh-kolhapur-5",
+      "properties": {
+        "id": "wp-cell-mh-kolhapur-5",
+        "district": "Kolhapur",
+        "population": 9429,
+        "elevationM": 566.1114501953125,
+        "slopeDeg": 2.1,
+        "riverDistanceKm": 0.63
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.22792,
+          16.69542
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-mh-kolhapur-6",
+      "properties": {
+        "id": "wp-cell-mh-kolhapur-6",
+        "district": "Kolhapur",
+        "population": 8704,
+        "elevationM": 553.6490478515625,
+        "slopeDeg": 1.9,
+        "riverDistanceKm": 0.26
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.21958,
+          16.70375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-mh-kolhapur-7",
+      "properties": {
+        "id": "wp-cell-mh-kolhapur-7",
+        "district": "Kolhapur",
+        "population": 8633,
+        "elevationM": 561.913818359375,
+        "slopeDeg": 0.4,
+        "riverDistanceKm": 0.49
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.23625,
+          16.68708
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-mh-kolhapur-8",
+      "properties": {
+        "id": "wp-cell-mh-kolhapur-8",
+        "district": "Kolhapur",
+        "population": 8487,
+        "elevationM": 569.6023559570312,
+        "slopeDeg": 0.7,
+        "riverDistanceKm": 4.88
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.45292,
+          16.70375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-mh-kolhapur-9",
+      "properties": {
+        "id": "wp-cell-mh-kolhapur-9",
+        "district": "Kolhapur",
+        "population": 8407,
+        "elevationM": 562.7899169921875,
+        "slopeDeg": 2.3,
+        "riverDistanceKm": 3.66
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.46125,
+          16.69542
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-mh-kolhapur-10",
+      "properties": {
+        "id": "wp-cell-mh-kolhapur-10",
+        "district": "Kolhapur",
+        "population": 8382,
+        "elevationM": 561.6334228515625,
+        "slopeDeg": 4.3,
+        "riverDistanceKm": 1.56
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.24458,
+          16.70375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-mh-kolhapur-11",
+      "properties": {
+        "id": "wp-cell-mh-kolhapur-11",
+        "district": "Kolhapur",
+        "population": 8271,
+        "elevationM": 556.672119140625,
+        "slopeDeg": 0.9,
+        "riverDistanceKm": 2.82
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.46125,
+          16.68708
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-mh-kolhapur-12",
+      "properties": {
+        "id": "wp-cell-mh-kolhapur-12",
+        "district": "Kolhapur",
+        "population": 8110,
+        "elevationM": 562.5089721679688,
+        "slopeDeg": 0.9,
+        "riverDistanceKm": 1.72
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.21125,
+          16.67875
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-mh-kolhapur-13",
+      "properties": {
+        "id": "wp-cell-mh-kolhapur-13",
+        "district": "Kolhapur",
+        "population": 8020,
+        "elevationM": 559.5517578125,
+        "slopeDeg": 1.8,
+        "riverDistanceKm": 4.53
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.46125,
+          16.70375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-mh-kolhapur-14",
+      "properties": {
+        "id": "wp-cell-mh-kolhapur-14",
+        "district": "Kolhapur",
+        "population": 8005,
+        "elevationM": 569.2174072265625,
+        "slopeDeg": 3.5,
+        "riverDistanceKm": 1.42
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.24458,
+          16.69542
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-mh-kolhapur-15",
+      "properties": {
+        "id": "wp-cell-mh-kolhapur-15",
+        "district": "Kolhapur",
+        "population": 7872,
+        "elevationM": 573.6931762695312,
+        "slopeDeg": 1.3,
+        "riverDistanceKm": 0.98
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.23625,
+          16.67875
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-uk-rudraprayag-0",
+      "properties": {
+        "id": "wp-cell-uk-rudraprayag-0",
+        "district": "Rudraprayag",
+        "population": 997,
+        "elevationM": 863.1732177734375,
+        "slopeDeg": 17.9,
+        "riverDistanceKm": 0.36
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.02792,
+          30.39542
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-uk-rudraprayag-1",
+      "properties": {
+        "id": "wp-cell-uk-rudraprayag-1",
+        "district": "Rudraprayag",
+        "population": 875,
+        "elevationM": 613.5,
+        "slopeDeg": 24.8,
+        "riverDistanceKm": 0.13
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.97792,
+          30.28708
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-uk-rudraprayag-2",
+      "properties": {
+        "id": "wp-cell-uk-rudraprayag-2",
+        "district": "Rudraprayag",
+        "population": 872,
+        "elevationM": 1027.486083984375,
+        "slopeDeg": 16.1,
+        "riverDistanceKm": 0.77
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.04458,
+          30.41208
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-uk-rudraprayag-3",
+      "properties": {
+        "id": "wp-cell-uk-rudraprayag-3",
+        "district": "Rudraprayag",
+        "population": 831,
+        "elevationM": 818.2814331054688,
+        "slopeDeg": 41.5,
+        "riverDistanceKm": 0.06
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.05292,
+          30.41208
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-uk-rudraprayag-4",
+      "properties": {
+        "id": "wp-cell-uk-rudraprayag-4",
+        "district": "Rudraprayag",
+        "population": 801,
+        "elevationM": 1082.29638671875,
+        "slopeDeg": 15.9,
+        "riverDistanceKm": 0.14
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.08625,
+          30.50375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-uk-rudraprayag-5",
+      "properties": {
+        "id": "wp-cell-uk-rudraprayag-5",
+        "district": "Rudraprayag",
+        "population": 774,
+        "elevationM": 809.9642333984375,
+        "slopeDeg": 25.2,
+        "riverDistanceKm": 0.14
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.04458,
+          30.40375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-uk-rudraprayag-6",
+      "properties": {
+        "id": "wp-cell-uk-rudraprayag-6",
+        "district": "Rudraprayag",
+        "population": 736,
+        "elevationM": 901.0616455078125,
+        "slopeDeg": 27.1,
+        "riverDistanceKm": 0.65
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.03625,
+          30.39542
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-uk-rudraprayag-7",
+      "properties": {
+        "id": "wp-cell-uk-rudraprayag-7",
+        "district": "Rudraprayag",
+        "population": 709,
+        "elevationM": 706.5,
+        "slopeDeg": 16.0,
+        "riverDistanceKm": 0.15
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.15292,
+          30.29542
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-uk-rudraprayag-8",
+      "properties": {
+        "id": "wp-cell-uk-rudraprayag-8",
+        "district": "Rudraprayag",
+        "population": 677,
+        "elevationM": 1027.1048583984375,
+        "slopeDeg": 35.9,
+        "riverDistanceKm": 0.64
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.02792,
+          30.38708
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-uk-rudraprayag-9",
+      "properties": {
+        "id": "wp-cell-uk-rudraprayag-9",
+        "district": "Rudraprayag",
+        "population": 676,
+        "elevationM": 948.4351196289062,
+        "slopeDeg": 27.6,
+        "riverDistanceKm": 0.7
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.01958,
+          30.39542
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-uk-rudraprayag-10",
+      "properties": {
+        "id": "wp-cell-uk-rudraprayag-10",
+        "district": "Rudraprayag",
+        "population": 635,
+        "elevationM": 974.9691162109375,
+        "slopeDeg": 15.7,
+        "riverDistanceKm": 0.28
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.03625,
+          30.40375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-uk-rudraprayag-11",
+      "properties": {
+        "id": "wp-cell-uk-rudraprayag-11",
+        "district": "Rudraprayag",
+        "population": 612,
+        "elevationM": 797.77783203125,
+        "slopeDeg": 41.7,
+        "riverDistanceKm": 0.75
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.98625,
+          30.29542
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-uk-rudraprayag-12",
+      "properties": {
+        "id": "wp-cell-uk-rudraprayag-12",
+        "district": "Rudraprayag",
+        "population": 593,
+        "elevationM": 995.894287109375,
+        "slopeDeg": 17.2,
+        "riverDistanceKm": 0.84
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.05292,
+          30.40375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-uk-rudraprayag-13",
+      "properties": {
+        "id": "wp-cell-uk-rudraprayag-13",
+        "district": "Rudraprayag",
+        "population": 582,
+        "elevationM": 1034.3525390625,
+        "slopeDeg": 16.9,
+        "riverDistanceKm": 0.1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.08625,
+          30.51208
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-uk-rudraprayag-14",
+      "properties": {
+        "id": "wp-cell-uk-rudraprayag-14",
+        "district": "Rudraprayag",
+        "population": 578,
+        "elevationM": 726.6781616210938,
+        "slopeDeg": 29.5,
+        "riverDistanceKm": 0.31
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.00292,
+          30.30375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-uk-rudraprayag-15",
+      "properties": {
+        "id": "wp-cell-uk-rudraprayag-15",
+        "district": "Rudraprayag",
+        "population": 572,
+        "elevationM": 911.6390991210938,
+        "slopeDeg": 29.0,
+        "riverDistanceKm": 0.35
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.01958,
+          30.38708
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-kl-wayanad-0",
+      "properties": {
+        "id": "wp-cell-kl-wayanad-0",
+        "district": "Wayanad",
+        "population": 3526,
+        "elevationM": 870.1337890625,
+        "slopeDeg": 7.9,
+        "riverDistanceKm": 2.05
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.24458,
+          11.65375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-kl-wayanad-1",
+      "properties": {
+        "id": "wp-cell-kl-wayanad-1",
+        "district": "Wayanad",
+        "population": 3154,
+        "elevationM": 897.2431640625,
+        "slopeDeg": 1.7,
+        "riverDistanceKm": 1.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.23625,
+          11.66208
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-kl-wayanad-2",
+      "properties": {
+        "id": "wp-cell-kl-wayanad-2",
+        "district": "Wayanad",
+        "population": 3100,
+        "elevationM": 896.3161010742188,
+        "slopeDeg": 6.7,
+        "riverDistanceKm": 1.42
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.25292,
+          11.65375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-kl-wayanad-3",
+      "properties": {
+        "id": "wp-cell-kl-wayanad-3",
+        "district": "Wayanad",
+        "population": 3063,
+        "elevationM": 889.893798828125,
+        "slopeDeg": 2.8,
+        "riverDistanceKm": 0.94
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.25292,
+          11.66208
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-kl-wayanad-4",
+      "properties": {
+        "id": "wp-cell-kl-wayanad-4",
+        "district": "Wayanad",
+        "population": 3003,
+        "elevationM": 901.366455078125,
+        "slopeDeg": 6.7,
+        "riverDistanceKm": 0.77
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.26125,
+          11.65375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-kl-wayanad-5",
+      "properties": {
+        "id": "wp-cell-kl-wayanad-5",
+        "district": "Wayanad",
+        "population": 2947,
+        "elevationM": 883.6038818359375,
+        "slopeDeg": 8.5,
+        "riverDistanceKm": 1.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.26958,
+          11.67042
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-kl-wayanad-6",
+      "properties": {
+        "id": "wp-cell-kl-wayanad-6",
+        "district": "Wayanad",
+        "population": 2917,
+        "elevationM": 792.9744873046875,
+        "slopeDeg": 2.4,
+        "riverDistanceKm": 1.43
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.16125,
+          11.79542
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-kl-wayanad-7",
+      "properties": {
+        "id": "wp-cell-kl-wayanad-7",
+        "district": "Wayanad",
+        "population": 2878,
+        "elevationM": 880.5143432617188,
+        "slopeDeg": 7.8,
+        "riverDistanceKm": 1.12
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.24458,
+          11.66208
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-kl-wayanad-8",
+      "properties": {
+        "id": "wp-cell-kl-wayanad-8",
+        "district": "Wayanad",
+        "population": 2732,
+        "elevationM": 897.3043823242188,
+        "slopeDeg": 1.5,
+        "riverDistanceKm": 1.09
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.26958,
+          11.66208
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-kl-wayanad-9",
+      "properties": {
+        "id": "wp-cell-kl-wayanad-9",
+        "district": "Wayanad",
+        "population": 2719,
+        "elevationM": 911.0392456054688,
+        "slopeDeg": 6.7,
+        "riverDistanceKm": 0.74
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.26125,
+          11.66208
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-kl-wayanad-10",
+      "properties": {
+        "id": "wp-cell-kl-wayanad-10",
+        "district": "Wayanad",
+        "population": 2666,
+        "elevationM": 871.8605346679688,
+        "slopeDeg": 3.9,
+        "riverDistanceKm": 0.39
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.27792,
+          11.66208
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-kl-wayanad-11",
+      "properties": {
+        "id": "wp-cell-kl-wayanad-11",
+        "district": "Wayanad",
+        "population": 2664,
+        "elevationM": 750.2511596679688,
+        "slopeDeg": 7.3,
+        "riverDistanceKm": 1.27
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.08625,
+          11.61208
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-kl-wayanad-12",
+      "properties": {
+        "id": "wp-cell-kl-wayanad-12",
+        "district": "Wayanad",
+        "population": 2646,
+        "elevationM": 741.63525390625,
+        "slopeDeg": 3.0,
+        "riverDistanceKm": 1.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.07792,
+          11.62042
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-kl-wayanad-13",
+      "properties": {
+        "id": "wp-cell-kl-wayanad-13",
+        "district": "Wayanad",
+        "population": 2633,
+        "elevationM": 881.021240234375,
+        "slopeDeg": 4.6,
+        "riverDistanceKm": 0.41
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.26125,
+          11.64542
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-kl-wayanad-14",
+      "properties": {
+        "id": "wp-cell-kl-wayanad-14",
+        "district": "Wayanad",
+        "population": 2627,
+        "elevationM": 768.1351928710938,
+        "slopeDeg": 4.8,
+        "riverDistanceKm": 0.48
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.07792,
+          11.61208
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wp-cell-kl-wayanad-15",
+      "properties": {
+        "id": "wp-cell-kl-wayanad-15",
+        "district": "Wayanad",
+        "population": 2604,
+        "elevationM": 752.0538330078125,
+        "slopeDeg": 1.8,
+        "riverDistanceKm": 0.56
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.08625,
+          11.60375
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "source": "WorldPop 2020 1km UNadj + locally sampled Copernicus DEM GLO-30",
+    "generatedAt": "2026-12-30T15:39:11Z"
+  }
+}

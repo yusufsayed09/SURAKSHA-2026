@@ -1,0 +1,525 @@
+{
+  "generatedAt": "2026-12-01T03:56:12Z",
+  "testPeriod": {
+    "start": "2013-06-14",
+    "end": "2024-07-30",
+    "description": "2015\u20132024 catalog events across 4 focus districts + Kedarnath Jun 2013, Kolhapur Aug 2019 & Wayanad Jul 2024 benchmarks"
+  },
+  "threshold": 65.0,
+  "method": "Strict time-split retrospective evaluation (zero future leakage). For each historical event on date D, all events on or after D are excluded from history features, and 24h / 72h rainfall is drawn from Open-Meteo ERA5 archive for days D-3 through D-1 (~10 km grid). Landslides and localized benchmarks map to their nearest habitation cell; district-level IITD floods map to the district centroid cell. Equal numbers of non-event negatives are sampled randomly per district (>14 days from any event).",
+  "limitations": [
+    "Reported disaster catalogs are incomplete (especially localized slopes and smaller post-2019 floods).",
+    "Event coordinates are often approximate (accurate to a few km), while IITD flood rows carry district-level granularity only.",
+    "Open-Meteo ERA5 reanalysis uses a ~10 km grid, smoothing intense localized cloudburst cells (e.g. Kedarnath or Chooralmala hillslopes).",
+    "Population density and DEM slope reflect modern static baselines rather than historical land-cover change."
+  ],
+  "overall": {
+    "eventCount": 141,
+    "negativeCount": 141,
+    "flaggedCount": 75,
+    "hitRate": 0.5319,
+    "falseAlarmRate": 0.4043,
+    "precision": 0.5682,
+    "f1": 0.5495,
+    "rocAuc": 0.5544,
+    "confusionMatrix": {
+      "tp": 75,
+      "fp": 57,
+      "tn": 84,
+      "fn": 66
+    },
+    "reliable": true,
+    "reliabilityNote": "Sufficient sample size (n=141 events)"
+  },
+  "byHazard": {
+    "flood": {
+      "eventCount": 110,
+      "negativeCount": 110,
+      "flaggedCount": 62,
+      "hitRate": 0.5636,
+      "falseAlarmRate": 0.4455,
+      "precision": 0.5586,
+      "f1": 0.5611,
+      "rocAuc": 0.5321,
+      "confusionMatrix": {
+        "tp": 62,
+        "fp": 49,
+        "tn": 61,
+        "fn": 48
+      },
+      "reliable": true,
+      "reliabilityNote": "Sufficient sample size (n=110 events)"
+    },
+    "landslide": {
+      "eventCount": 31,
+      "negativeCount": 31,
+      "flaggedCount": 13,
+      "hitRate": 0.4194,
+      "falseAlarmRate": 0.2581,
+      "precision": 0.619,
+      "f1": 0.5,
+      "rocAuc": 0.5874,
+      "confusionMatrix": {
+        "tp": 13,
+        "fp": 8,
+        "tn": 23,
+        "fn": 18
+      },
+      "reliable": true,
+      "reliabilityNote": "Sufficient sample size (n=31 events)"
+    }
+  },
+  "byDistrict": {
+    "Kodagu": {
+      "eventCount": 32,
+      "negativeCount": 32,
+      "flaggedCount": 1,
+      "hitRate": 0.0312,
+      "falseAlarmRate": 0.2812,
+      "precision": 0.1,
+      "f1": 0.0476,
+      "rocAuc": 0.4126,
+      "confusionMatrix": {
+        "tp": 1,
+        "fp": 9,
+        "tn": 23,
+        "fn": 31
+      },
+      "reliable": true,
+      "reliabilityNote": "Sufficient sample size (n=32 events)"
+    },
+    "Kolhapur": {
+      "eventCount": 26,
+      "negativeCount": 26,
+      "flaggedCount": 13,
+      "hitRate": 0.5,
+      "falseAlarmRate": 0.3077,
+      "precision": 0.619,
+      "f1": 0.5532,
+      "rocAuc": 0.7108,
+      "confusionMatrix": {
+        "tp": 13,
+        "fp": 8,
+        "tn": 18,
+        "fn": 13
+      },
+      "reliable": true,
+      "reliabilityNote": "Sufficient sample size (n=26 events)"
+    },
+    "Rudraprayag": {
+      "eventCount": 19,
+      "negativeCount": 19,
+      "flaggedCount": 0,
+      "hitRate": 0.0,
+      "falseAlarmRate": 0.0526,
+      "precision": 0.0,
+      "f1": 0.0,
+      "rocAuc": 0.6593,
+      "confusionMatrix": {
+        "tp": 0,
+        "fp": 1,
+        "tn": 18,
+        "fn": 19
+      },
+      "reliable": true,
+      "reliabilityNote": "Sufficient sample size (n=19 events)"
+    },
+    "Wayanad": {
+      "eventCount": 64,
+      "negativeCount": 64,
+      "flaggedCount": 61,
+      "hitRate": 0.9531,
+      "falseAlarmRate": 0.6094,
+      "precision": 0.61,
+      "f1": 0.7439,
+      "rocAuc": 0.551,
+      "confusionMatrix": {
+        "tp": 61,
+        "fp": 39,
+        "tn": 25,
+        "fn": 3
+      },
+      "reliable": true,
+      "reliabilityNote": "Sufficient sample size (n=64 events)"
+    }
+  },
+  "byDistrictHazard": {
+    "Kodagu (flood)": {
+      "eventCount": 25,
+      "negativeCount": 25,
+      "flaggedCount": 0,
+      "hitRate": 0.0,
+      "falseAlarmRate": 0.28,
+      "precision": 0.0,
+      "f1": 0.0,
+      "rocAuc": 0.4856,
+      "confusionMatrix": {
+        "tp": 0,
+        "fp": 7,
+        "tn": 18,
+        "fn": 25
+      },
+      "reliable": true,
+      "reliabilityNote": "Sufficient sample size (n=25 events)"
+    },
+    "Kodagu (landslide)": {
+      "eventCount": 7,
+      "negativeCount": 7,
+      "flaggedCount": 1,
+      "hitRate": 0.1429,
+      "falseAlarmRate": 0.2857,
+      "precision": 0.3333,
+      "f1": 0.2,
+      "rocAuc": 0.3061,
+      "confusionMatrix": {
+        "tp": 1,
+        "fp": 2,
+        "tn": 5,
+        "fn": 6
+      },
+      "reliable": false,
+      "reliabilityNote": "Too few events to be reliable (n=7 < 10)"
+    },
+    "Kolhapur (flood)": {
+      "eventCount": 20,
+      "negativeCount": 20,
+      "flaggedCount": 9,
+      "hitRate": 0.45,
+      "falseAlarmRate": 0.35,
+      "precision": 0.5625,
+      "f1": 0.5,
+      "rocAuc": 0.6837,
+      "confusionMatrix": {
+        "tp": 9,
+        "fp": 7,
+        "tn": 13,
+        "fn": 11
+      },
+      "reliable": true,
+      "reliabilityNote": "Sufficient sample size (n=20 events)"
+    },
+    "Kolhapur (landslide)": {
+      "eventCount": 6,
+      "negativeCount": 6,
+      "flaggedCount": 4,
+      "hitRate": 0.6667,
+      "falseAlarmRate": 0.1667,
+      "precision": 0.8,
+      "f1": 0.7273,
+      "rocAuc": 0.75,
+      "confusionMatrix": {
+        "tp": 4,
+        "fp": 1,
+        "tn": 5,
+        "fn": 2
+      },
+      "reliable": false,
+      "reliabilityNote": "Too few events to be reliable (n=6 < 10)"
+    },
+    "Rudraprayag (flood)": {
+      "eventCount": 12,
+      "negativeCount": 12,
+      "flaggedCount": 0,
+      "hitRate": 0.0,
+      "falseAlarmRate": 0.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "rocAuc": 0.6875,
+      "confusionMatrix": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 12,
+        "fn": 12
+      },
+      "reliable": true,
+      "reliabilityNote": "Sufficient sample size (n=12 events)"
+    },
+    "Rudraprayag (landslide)": {
+      "eventCount": 7,
+      "negativeCount": 7,
+      "flaggedCount": 0,
+      "hitRate": 0.0,
+      "falseAlarmRate": 0.1429,
+      "precision": 0.0,
+      "f1": 0.0,
+      "rocAuc": 0.7041,
+      "confusionMatrix": {
+        "tp": 0,
+        "fp": 1,
+        "tn": 6,
+        "fn": 7
+      },
+      "reliable": false,
+      "reliabilityNote": "Too few events to be reliable (n=7 < 10)"
+    },
+    "Wayanad (flood)": {
+      "eventCount": 53,
+      "negativeCount": 53,
+      "flaggedCount": 53,
+      "hitRate": 1.0,
+      "falseAlarmRate": 0.6604,
+      "precision": 0.6023,
+      "f1": 0.7518,
+      "rocAuc": 0.4932,
+      "confusionMatrix": {
+        "tp": 53,
+        "fp": 35,
+        "tn": 18,
+        "fn": 0
+      },
+      "reliable": true,
+      "reliabilityNote": "Sufficient sample size (n=53 events)"
+    },
+    "Wayanad (landslide)": {
+      "eventCount": 11,
+      "negativeCount": 11,
+      "flaggedCount": 8,
+      "hitRate": 0.7273,
+      "falseAlarmRate": 0.3636,
+      "precision": 0.6667,
+      "f1": 0.6957,
+      "rocAuc": 0.7025,
+      "confusionMatrix": {
+        "tp": 8,
+        "fp": 4,
+        "tn": 7,
+        "fn": 3
+      },
+      "reliable": true,
+      "reliabilityNote": "Sufficient sample size (n=11 events)"
+    }
+  },
+  "landmarkEvents": [
+    {
+      "id": "ifi-uk-rudraprayag-UEI-IMD-FL-2013-0131-3841",
+      "district": "Rudraprayag",
+      "hazard": "flood",
+      "date": "2013-06-14",
+      "cellName": "Guptkashi",
+      "score": 52.0,
+      "level": "moderate",
+      "flagged": false,
+      "rain72hMm": 61.1
+    },
+    {
+      "id": "coolr-uk-rudraprayag-4924",
+      "district": "Rudraprayag",
+      "hazard": "landslide",
+      "date": "2013-06-16",
+      "cellName": "Kedarnath",
+      "score": 56.0,
+      "level": "moderate",
+      "flagged": false,
+      "rain72hMm": 46.4
+    },
+    {
+      "id": "coolr-uk-rudraprayag-4928",
+      "district": "Rudraprayag",
+      "hazard": "landslide",
+      "date": "2013-06-16",
+      "cellName": "Bhiri",
+      "score": 52.9,
+      "level": "moderate",
+      "flagged": false,
+      "rain72hMm": 73.8
+    },
+    {
+      "id": "coolr-uk-rudraprayag-4936",
+      "district": "Rudraprayag",
+      "hazard": "landslide",
+      "date": "2013-06-17",
+      "cellName": "Rambara",
+      "score": 58.8,
+      "level": "moderate",
+      "flagged": false,
+      "rain72hMm": 164.0
+    },
+    {
+      "id": "coolr-uk-rudraprayag-4974",
+      "district": "Rudraprayag",
+      "hazard": "landslide",
+      "date": "2013-06-24",
+      "cellName": "Rudraprayag Grid Sector 4",
+      "score": 55.1,
+      "level": "moderate",
+      "flagged": false,
+      "rain72hMm": 12.7
+    },
+    {
+      "id": "ifi-ka-kodagu-UEI-IMD-FL-2018-0026-4323",
+      "district": "Kodagu",
+      "hazard": "flood",
+      "date": "2018-08-06",
+      "cellName": "Murnadu",
+      "score": 49.5,
+      "level": "moderate",
+      "flagged": false,
+      "rain72hMm": 6.3
+    },
+    {
+      "id": "coolr-ka-kodagu-14046",
+      "district": "Kodagu",
+      "hazard": "landslide",
+      "date": "2018-08-09",
+      "cellName": "Kodagu Grid Sector 1",
+      "score": 55.2,
+      "level": "moderate",
+      "flagged": false,
+      "rain72hMm": 71.3
+    },
+    {
+      "id": "coolr-ka-kodagu-14499",
+      "district": "Kodagu",
+      "hazard": "landslide",
+      "date": "2018-08-15",
+      "cellName": "Galibidu",
+      "score": 66.4,
+      "level": "high",
+      "flagged": true,
+      "rain72hMm": 253.1
+    },
+    {
+      "id": "coolr-ka-kodagu-12666",
+      "district": "Kodagu",
+      "hazard": "landslide",
+      "date": "2018-08-16",
+      "cellName": "Kodagu Grid Sector 4",
+      "score": 60.3,
+      "level": "moderate",
+      "flagged": false,
+      "rain72hMm": 158.5
+    },
+    {
+      "id": "coolr-ka-kodagu-14475",
+      "district": "Kodagu",
+      "hazard": "landslide",
+      "date": "2018-08-17",
+      "cellName": "Kodagu Grid Sector 12",
+      "score": 60.6,
+      "level": "moderate",
+      "flagged": false,
+      "rain72hMm": 201.2
+    },
+    {
+      "id": "coolr-ka-kodagu-13717",
+      "district": "Kodagu",
+      "hazard": "landslide",
+      "date": "2018-08-18",
+      "cellName": "Ammatti",
+      "score": 33.9,
+      "level": "low",
+      "flagged": false,
+      "rain72hMm": 102.9
+    },
+    {
+      "id": "manual-ls-gsi_maharashtra_kolhapur_landslides-3",
+      "district": "Kolhapur",
+      "hazard": "landslide",
+      "date": "2019-08-06",
+      "cellName": "Panhala",
+      "score": 40.9,
+      "level": "moderate",
+      "flagged": false,
+      "rain72hMm": 259.3
+    },
+    {
+      "id": "manual-ls-gsi_maharashtra_kolhapur_landslides-5",
+      "district": "Kolhapur",
+      "hazard": "landslide",
+      "date": "2019-08-07",
+      "cellName": "Ajara",
+      "score": 77.3,
+      "level": "high",
+      "flagged": true,
+      "rain72hMm": 194.7
+    },
+    {
+      "id": "bench-mh-kolhapur-flood-2019-08-08",
+      "district": "Kolhapur",
+      "hazard": "flood",
+      "date": "2019-08-08",
+      "cellName": "Kolhapur Grid Sector 1",
+      "score": 78.1,
+      "level": "high",
+      "flagged": true,
+      "rain72hMm": 140.2
+    },
+    {
+      "id": "manual-ls-gsi_maharashtra_kolhapur_landslides-2",
+      "district": "Kolhapur",
+      "hazard": "landslide",
+      "date": "2019-08-08",
+      "cellName": "Radhanagri",
+      "score": 71.7,
+      "level": "high",
+      "flagged": true,
+      "rain72hMm": 515.2
+    },
+    {
+      "id": "ifi-mh-kolhapur-UEI-IMD-FL-2021-0161-4907",
+      "district": "Kolhapur",
+      "hazard": "flood",
+      "date": "2021-07-12",
+      "cellName": "Shelewadi",
+      "score": 67.2,
+      "level": "high",
+      "flagged": true,
+      "rain72hMm": 91.0
+    },
+    {
+      "id": "ifi-mh-kolhapur-UEI-IMD-FL-2021-0176-4922",
+      "district": "Kolhapur",
+      "hazard": "flood",
+      "date": "2021-07-22",
+      "cellName": "Shelewadi",
+      "score": 73.3,
+      "level": "high",
+      "flagged": true,
+      "rain72hMm": 170.1
+    },
+    {
+      "id": "manual-ls-gsi_maharashtra_kolhapur_landslides-1",
+      "district": "Kolhapur",
+      "hazard": "landslide",
+      "date": "2021-07-22",
+      "cellName": "Malkapur",
+      "score": 61.5,
+      "level": "moderate",
+      "flagged": false,
+      "rain72hMm": 0.0
+    },
+    {
+      "id": "manual-ls-gsi_maharashtra_kolhapur_landslides-0",
+      "district": "Kolhapur",
+      "hazard": "landslide",
+      "date": "2021-07-23",
+      "cellName": "Radhanagri",
+      "score": 75.4,
+      "level": "high",
+      "flagged": true,
+      "rain72hMm": 200.1
+    },
+    {
+      "id": "manual-ls-gsi_maharashtra_kolhapur_landslides-4",
+      "district": "Kolhapur",
+      "hazard": "landslide",
+      "date": "2021-07-24",
+      "cellName": "Gargoti",
+      "score": 77.8,
+      "level": "high",
+      "flagged": true,
+      "rain72hMm": 109.9
+    },
+    {
+      "id": "bench-kl-wayanad-landslide-2024-07-30",
+      "district": "Wayanad",
+      "hazard": "landslide",
+      "date": "2024-07-30",
+      "cellName": "Meppadi",
+      "score": 80.5,
+      "level": "severe",
+      "flagged": true,
+      "rain72hMm": 68.4
+    }
+  ]
+}

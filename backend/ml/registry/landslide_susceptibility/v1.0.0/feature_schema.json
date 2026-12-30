@@ -1,0 +1,323 @@
+{
+  "task": "landslide_susceptibility",
+  "version": "v1.0.0",
+  "features": [
+    {
+      "name": "elevation_m",
+      "dtype": "float",
+      "unit": "m",
+      "description": "Elevation",
+      "train_min": 0.0,
+      "train_max": 6967.8618,
+      "train_median": 1132.2638
+    },
+    {
+      "name": "slope_deg",
+      "dtype": "float",
+      "unit": "\u00b0",
+      "description": "Terrain slope",
+      "train_min": 0.0,
+      "train_max": 63.3903,
+      "train_median": 17.3385
+    },
+    {
+      "name": "aspect_sin",
+      "dtype": "float",
+      "unit": "",
+      "description": "Aspect (sin)",
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "train_median": 0.0291
+    },
+    {
+      "name": "aspect_cos",
+      "dtype": "float",
+      "unit": "",
+      "description": "Aspect (cos)",
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "train_median": -0.0518
+    },
+    {
+      "name": "plan_curvature",
+      "dtype": "float",
+      "unit": "/100m",
+      "description": "Plan curvature",
+      "train_min": -15.0,
+      "train_max": 9.7379,
+      "train_median": 0.0031
+    },
+    {
+      "name": "profile_curvature",
+      "dtype": "float",
+      "unit": "/100m",
+      "description": "Profile curvature",
+      "train_min": -0.8468,
+      "train_max": 0.6287,
+      "train_median": -0.0086
+    },
+    {
+      "name": "tpi",
+      "dtype": "float",
+      "unit": "m",
+      "description": "Topographic Position Index",
+      "train_min": -92.1806,
+      "train_max": 95.6495,
+      "train_median": -1.1406
+    },
+    {
+      "name": "tri",
+      "dtype": "float",
+      "unit": "m",
+      "description": "Terrain Ruggedness Index",
+      "train_min": 0.0,
+      "train_max": 1753.1146,
+      "train_median": 27.609
+    },
+    {
+      "name": "roughness",
+      "dtype": "float",
+      "unit": "m",
+      "description": "Surface roughness",
+      "train_min": 0.0,
+      "train_max": 413.9004,
+      "train_median": 75.3276
+    },
+    {
+      "name": "relative_relief",
+      "dtype": "float",
+      "unit": "m",
+      "description": "Relative relief (7\u00d77)",
+      "train_min": 0.0,
+      "train_max": 1006.936,
+      "train_median": 205.6599
+    },
+    {
+      "name": "twi",
+      "dtype": "float",
+      "unit": "",
+      "description": "Topographic Wetness Index",
+      "train_min": 4.0611,
+      "train_max": 14.0716,
+      "train_median": 6.7892
+    },
+    {
+      "name": "flow_acc_log",
+      "dtype": "float",
+      "unit": "",
+      "description": "Log flow accumulation",
+      "train_min": 0.6931,
+      "train_max": 6.9088,
+      "train_median": 1.0986
+    },
+    {
+      "name": "hand_m",
+      "dtype": "float",
+      "unit": "m",
+      "description": "Height above nearest drainage",
+      "train_min": 0.0,
+      "train_max": 715.6714,
+      "train_median": 29.06
+    },
+    {
+      "name": "slope_mean_3x3",
+      "dtype": "float",
+      "unit": "\u00b0",
+      "description": "3\u00d73 mean slope",
+      "train_min": -0.0,
+      "train_max": 57.4019,
+      "train_median": 18.3928
+    },
+    {
+      "name": "slope_mean_5x5",
+      "dtype": "float",
+      "unit": "\u00b0",
+      "description": "5\u00d75 mean slope",
+      "train_min": 0.0,
+      "train_max": 55.2238,
+      "train_median": 19.0682
+    },
+    {
+      "name": "relief_mean_5x5",
+      "dtype": "float",
+      "unit": "m",
+      "description": "5\u00d75 mean relief",
+      "train_min": -0.0,
+      "train_max": 958.6432,
+      "train_median": 212.6872
+    },
+    {
+      "name": "dist_to_river_km",
+      "dtype": "float",
+      "unit": "km",
+      "description": "Distance to river",
+      "train_min": 0.018,
+      "train_max": 113.123,
+      "train_median": 2.4555
+    },
+    {
+      "name": "dist_to_road_km",
+      "dtype": "float",
+      "unit": "km",
+      "description": "Distance to road",
+      "train_min": 0.001,
+      "train_max": 132.101,
+      "train_median": 3.3645
+    },
+    {
+      "name": "river_density_5km_pts",
+      "dtype": "float",
+      "unit": "pts",
+      "description": "River density (5 km)",
+      "train_min": 0.0,
+      "train_max": 6416.0,
+      "train_median": 242.0
+    },
+    {
+      "name": "road_density_5km_pts",
+      "dtype": "float",
+      "unit": "pts",
+      "description": "Road density (5 km)",
+      "train_min": 0.0,
+      "train_max": 7378.0,
+      "train_median": 281.5
+    },
+    {
+      "name": "nearest_stream_order",
+      "dtype": "float",
+      "unit": "",
+      "description": "Nearest stream order",
+      "train_min": 1.0,
+      "train_max": 3.0,
+      "train_median": 3.0
+    },
+    {
+      "name": "lc_code",
+      "dtype": "float",
+      "unit": "",
+      "description": "ESA WorldCover class",
+      "train_min": 10.0,
+      "train_max": 100.0,
+      "train_median": 10.0
+    },
+    {
+      "name": "lc_tree_frac_5x5",
+      "dtype": "float",
+      "unit": "",
+      "description": "Tree cover fraction",
+      "train_min": 0.0,
+      "train_max": 1.0,
+      "train_median": 0.84
+    },
+    {
+      "name": "lc_builtup_frac_5x5",
+      "dtype": "float",
+      "unit": "",
+      "description": "Built-up fraction",
+      "train_min": 0.0,
+      "train_max": 1.0,
+      "train_median": 0.0
+    },
+    {
+      "name": "lc_bare_frac_5x5",
+      "dtype": "float",
+      "unit": "",
+      "description": "Bare/sparse fraction",
+      "train_min": 0.0,
+      "train_max": 1.0,
+      "train_median": 0.0
+    },
+    {
+      "name": "lc_cropland_frac_5x5",
+      "dtype": "float",
+      "unit": "",
+      "description": "Cropland fraction",
+      "train_min": 0.0,
+      "train_max": 1.0,
+      "train_median": 0.0
+    },
+    {
+      "name": "lc_water_frac_5x5",
+      "dtype": "float",
+      "unit": "",
+      "description": "Water/wetland fraction",
+      "train_min": 0.0,
+      "train_max": 1.0,
+      "train_median": 0.0
+    },
+    {
+      "name": "soil_clay_g_kg",
+      "dtype": "float",
+      "unit": "g/kg",
+      "description": "Soil clay (5\u201315 cm)",
+      "train_min": 140.0,
+      "train_max": 429.0,
+      "train_median": 263.0
+    },
+    {
+      "name": "soil_sand_g_kg",
+      "dtype": "float",
+      "unit": "g/kg",
+      "description": "Soil sand (5\u201315 cm)",
+      "train_min": 278.0,
+      "train_max": 578.0,
+      "train_median": 401.0
+    },
+    {
+      "name": "soil_silt_g_kg",
+      "dtype": "float",
+      "unit": "g/kg",
+      "description": "Soil silt (5\u201315 cm)",
+      "train_min": 136.0,
+      "train_max": 472.0,
+      "train_median": 315.0
+    },
+    {
+      "name": "soil_bulk_density_cg_cm3",
+      "dtype": "float",
+      "unit": "cg/cm\u00b3",
+      "description": "Soil bulk density",
+      "train_min": 87.0,
+      "train_max": 141.0,
+      "train_median": 116.0
+    },
+    {
+      "name": "clim_mean_annual_rain_mm",
+      "dtype": "float",
+      "unit": "mm",
+      "description": "Mean annual rainfall",
+      "train_min": 931.6092,
+      "train_max": 3567.8333,
+      "train_median": 2267.0
+    },
+    {
+      "name": "clim_mean_jjas_rain_mm",
+      "dtype": "float",
+      "unit": "mm",
+      "description": "Mean monsoon (JJAS) rainfall",
+      "train_min": 476.3442,
+      "train_max": 2927.4975,
+      "train_median": 1583.3833
+    },
+    {
+      "name": "clim_p95_daily_rain_mm",
+      "dtype": "float",
+      "unit": "mm",
+      "description": "95th pct daily rainfall",
+      "train_min": 11.069,
+      "train_max": 46.464,
+      "train_median": 27.9
+    },
+    {
+      "name": "region_group",
+      "dtype": "category",
+      "unit": "",
+      "description": "Physiographic region",
+      "allowed_values": [
+        "himalayas",
+        "western_ghats"
+      ],
+      "default_value": "himalayas"
+    }
+  ]
+}

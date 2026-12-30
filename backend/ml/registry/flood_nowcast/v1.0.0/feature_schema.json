@@ -1,0 +1,260 @@
+{
+  "task": "flood_nowcast",
+  "version": "v1.0.0",
+  "features": [
+    {
+      "name": "rain_d1",
+      "dtype": "float",
+      "unit": "mm",
+      "description": "24h antecedent rainfall",
+      "train_min": 0.0,
+      "train_max": 273.8,
+      "train_median": 3.4
+    },
+    {
+      "name": "rain_3d",
+      "dtype": "float",
+      "unit": "mm",
+      "description": "72h antecedent rainfall",
+      "train_min": 0.0,
+      "train_max": 422.7,
+      "train_median": 13.4
+    },
+    {
+      "name": "rain_7d",
+      "dtype": "float",
+      "unit": "mm",
+      "description": "7-day rainfall",
+      "train_min": 0.0,
+      "train_max": 644.7,
+      "train_median": 37.4
+    },
+    {
+      "name": "rain_15d",
+      "dtype": "float",
+      "unit": "mm",
+      "description": "15-day rainfall",
+      "train_min": 0.0,
+      "train_max": 1022.9,
+      "train_median": 91.9
+    },
+    {
+      "name": "rain_30d",
+      "dtype": "float",
+      "unit": "mm",
+      "description": "30-day rainfall",
+      "train_min": 0.0,
+      "train_max": 1626.1,
+      "train_median": 202.2
+    },
+    {
+      "name": "log1p_rain_3d",
+      "dtype": "float",
+      "unit": "",
+      "description": "Log(1 + 72h rain)",
+      "train_min": 0.0,
+      "train_max": 6.049,
+      "train_median": 2.6672
+    },
+    {
+      "name": "log1p_rain_30d",
+      "dtype": "float",
+      "unit": "",
+      "description": "Log(1 + 30d rain)",
+      "train_min": 0.0,
+      "train_max": 7.3946,
+      "train_median": 5.3142
+    },
+    {
+      "name": "rain_ratio_3d_30d",
+      "dtype": "float",
+      "unit": "",
+      "description": "3d / 30d rain surge ratio",
+      "train_min": 0.0,
+      "train_max": 0.9718,
+      "train_median": 0.067
+    },
+    {
+      "name": "max_1d_in_7d",
+      "dtype": "float",
+      "unit": "mm",
+      "description": "Max 1-day rain (7d window)",
+      "train_min": 0.0,
+      "train_max": 273.8,
+      "train_median": 13.5
+    },
+    {
+      "name": "max_3d_in_15d",
+      "dtype": "float",
+      "unit": "mm",
+      "description": "Max 3-day rain (15d window)",
+      "train_min": 0.0,
+      "train_max": 422.7,
+      "train_median": 45.305
+    },
+    {
+      "name": "consecutive_wet_days",
+      "dtype": "float",
+      "unit": "days",
+      "description": "Consecutive wet days",
+      "train_min": 0.0,
+      "train_max": 124.0,
+      "train_median": 1.0
+    },
+    {
+      "name": "et0_7d_sum",
+      "dtype": "float",
+      "unit": "mm",
+      "description": "7-day evapotranspiration",
+      "train_min": 6.57,
+      "train_max": 58.68,
+      "train_median": 24.84
+    },
+    {
+      "name": "moisture_surplus_15d",
+      "dtype": "float",
+      "unit": "mm",
+      "description": "15-day moisture surplus",
+      "train_min": -119.8,
+      "train_max": 993.25,
+      "train_median": 40.745
+    },
+    {
+      "name": "upstream_rain_3d",
+      "dtype": "float",
+      "unit": "mm",
+      "description": "Upstream catchment 72h rain",
+      "train_min": 0.0,
+      "train_max": 422.7,
+      "train_median": 13.35
+    },
+    {
+      "name": "upstream_rain_7d",
+      "dtype": "float",
+      "unit": "mm",
+      "description": "Upstream catchment 7d rain",
+      "train_min": 0.0,
+      "train_max": 644.7,
+      "train_median": 36.8
+    },
+    {
+      "name": "id_threshold_ratio",
+      "dtype": "float",
+      "unit": "\u00d7",
+      "description": "Caine ID threshold ratio",
+      "train_min": 0.0,
+      "train_max": 2.1,
+      "train_median": 0.0666
+    },
+    {
+      "name": "doy_sin",
+      "dtype": "float",
+      "unit": "",
+      "description": "Seasonality (sin)",
+      "train_min": -1.0,
+      "train_max": 0.8724,
+      "train_median": -0.6055
+    },
+    {
+      "name": "doy_cos",
+      "dtype": "float",
+      "unit": "",
+      "description": "Seasonality (cos)",
+      "train_min": -1.0,
+      "train_max": 0.8676,
+      "train_median": -0.6056
+    },
+    {
+      "name": "day_of_monsoon",
+      "dtype": "float",
+      "unit": "d",
+      "description": "Day of monsoon season",
+      "train_min": 1.0,
+      "train_max": 215.0,
+      "train_median": 108.0
+    },
+    {
+      "name": "rain_3d_percentile_train",
+      "dtype": "float",
+      "unit": "",
+      "description": "72h rainfall climatology percentile",
+      "train_min": 0.0066,
+      "train_max": 1.0,
+      "train_median": 0.5016
+    },
+    {
+      "name": "dist_elev_mean_m",
+      "dtype": "float",
+      "unit": "m",
+      "description": "District mean elevation",
+      "train_min": 105.5,
+      "train_max": 3649.9,
+      "train_median": 843.4
+    },
+    {
+      "name": "dist_slope_mean_deg",
+      "dtype": "float",
+      "unit": "\u00b0",
+      "description": "District mean slope",
+      "train_min": 2.48,
+      "train_max": 30.06,
+      "train_median": 8.99
+    },
+    {
+      "name": "dist_hand_mean_m",
+      "dtype": "float",
+      "unit": "m",
+      "description": "District mean HAND",
+      "train_min": 5.27,
+      "train_max": 111.84,
+      "train_median": 34.22
+    },
+    {
+      "name": "dist_low_lying_hand_lt5m_pct",
+      "dtype": "float",
+      "unit": "%",
+      "description": "Low-lying area (HAND <= 5m)",
+      "train_min": 10.11,
+      "train_max": 66.67,
+      "train_median": 20.92
+    },
+    {
+      "name": "dist_river_segments_per_100km2",
+      "dtype": "float",
+      "unit": "/100km\u00b2",
+      "description": "River density",
+      "train_min": 0.0,
+      "train_max": 20.29,
+      "train_median": 1.695
+    },
+    {
+      "name": "dfsi_score",
+      "dtype": "float",
+      "unit": "",
+      "description": "District Flood Severity Index",
+      "train_min": 0.0,
+      "train_max": 0.0,
+      "train_median": 0.0
+    },
+    {
+      "name": "ifi_flooded_area_pct",
+      "dtype": "float",
+      "unit": "%",
+      "description": "Historical flooded area",
+      "train_min": 0.0,
+      "train_max": 0.0,
+      "train_median": 0.0
+    },
+    {
+      "name": "region_group",
+      "dtype": "category",
+      "unit": "",
+      "description": "Physiographic region",
+      "allowed_values": [
+        "himalayas",
+        "western_ghats"
+      ],
+      "default_value": "himalayas"
+    }
+  ]
+}

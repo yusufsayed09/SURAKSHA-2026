@@ -1,0 +1,408 @@
+{
+  "task": "flood_nowcast",
+  "best_model": "lightgbm",
+  "test_start_date": "2019-01-01",
+  "cv_pr_auc": 0.1414,
+  "cv_table": [
+    {
+      "model": "Climatology (no-skill)",
+      "cv_pr_auc": 0.0201,
+      "notes": "Constant base rate"
+    },
+    {
+      "model": "Existing Rule Baseline",
+      "cv_pr_auc": 0.0503,
+      "notes": "Fixed thresholds"
+    },
+    {
+      "model": "logistic_regression",
+      "cv_pr_auc": 0.1314,
+      "notes": "monotone=False, smote=False, cal=isotonic"
+    },
+    {
+      "model": "random_forest",
+      "cv_pr_auc": 0.1216,
+      "notes": "monotone=False, smote=False, cal=isotonic"
+    },
+    {
+      "model": "extra_trees",
+      "cv_pr_auc": 0.1285,
+      "notes": "monotone=False, smote=False, cal=isotonic"
+    },
+    {
+      "model": "lightgbm",
+      "cv_pr_auc": 0.1414,
+      "notes": "monotone=True, smote=True, cal=isotonic"
+    },
+    {
+      "model": "xgboost",
+      "cv_pr_auc": 0.1287,
+      "notes": "monotone=True, smote=False, cal=isotonic"
+    },
+    {
+      "model": "catboost",
+      "cv_pr_auc": 0.1269,
+      "notes": "monotone=False, smote=False, cal=isotonic"
+    },
+    {
+      "model": "SoftVote(Top3)",
+      "cv_pr_auc": 0.1398,
+      "notes": "lightgbm,logistic_regression,xgboost"
+    },
+    {
+      "model": "Stacking(LogReg)",
+      "cv_pr_auc": 0.1391,
+      "notes": "OOF meta-learner"
+    }
+  ],
+  "test_metrics": {
+    "n_total": 27820,
+    "n_pos": 740,
+    "n_neg": 27080,
+    "threshold": 0.06,
+    "no_skill_pr_auc": 0.0266,
+    "pr_auc": 0.0434,
+    "roc_auc": 0.6113,
+    "recall": 0.2595,
+    "precision": 0.064,
+    "f1": 0.1026,
+    "f2": 0.161,
+    "mcc": 0.0808,
+    "balanced_accuracy": 0.5779,
+    "far": 0.936,
+    "fpr": 0.1037,
+    "csi": 0.0541,
+    "brier": 0.0263,
+    "brier_skill_score": -0.0157,
+    "ece": 0.0088,
+    "confusion_matrix": {
+      "tp": 192,
+      "fp": 2809,
+      "tn": 24271,
+      "fn": 548
+    }
+  },
+  "test_cis": {
+    "pr_auc": [
+      0.0383,
+      0.0503
+    ],
+    "roc_auc": [
+      0.5882,
+      0.6327
+    ],
+    "recall": [
+      0.2258,
+      0.2915
+    ],
+    "precision": [
+      0.0554,
+      0.0731
+    ],
+    "f1": [
+      0.0895,
+      0.1161
+    ],
+    "brier": [
+      0.0245,
+      0.0283
+    ]
+  },
+  "baseline_test_metrics": {
+    "n_total": 27820,
+    "n_pos": 740,
+    "n_neg": 27080,
+    "threshold": 0.5,
+    "no_skill_pr_auc": 0.0266,
+    "pr_auc": 0.0634,
+    "roc_auc": 0.6347,
+    "recall": 0.0905,
+    "precision": 0.1117,
+    "f1": 0.1,
+    "f2": 0.0941,
+    "mcc": 0.0785,
+    "balanced_accuracy": 0.5354,
+    "far": 0.8883,
+    "fpr": 0.0197,
+    "csi": 0.0526,
+    "brier": 0.069,
+    "brier_skill_score": -1.6634,
+    "ece": 0.189,
+    "confusion_matrix": {
+      "tp": 67,
+      "fp": 533,
+      "tn": 26547,
+      "fn": 673
+    }
+  },
+  "district_breakdown": {
+    "Kodagu": {
+      "n_total": 1070,
+      "n_pos": 57,
+      "n_neg": 1013,
+      "threshold": 0.06,
+      "no_skill_pr_auc": 0.05327,
+      "pr_auc": 0.0817,
+      "roc_auc": 0.6179,
+      "recall": 0.1579,
+      "precision": 0.09,
+      "f1": 0.1146,
+      "f2": 0.1372,
+      "mcc": 0.0525,
+      "balanced_accuracy": 0.534,
+      "far": 0.91,
+      "fpr": 0.0898,
+      "csi": 0.0608,
+      "brier": 0.051,
+      "brier_skill_score": -0.0115,
+      "ece": 0.0306,
+      "confusion_matrix": {
+        "tp": 9,
+        "fp": 91,
+        "tn": 922,
+        "fn": 48
+      }
+    },
+    "Wayanad": {
+      "n_total": 1070,
+      "n_pos": 37,
+      "n_neg": 1033,
+      "threshold": 0.06,
+      "no_skill_pr_auc": 0.03458,
+      "pr_auc": 0.0869,
+      "roc_auc": 0.7043,
+      "recall": 0.5946,
+      "precision": 0.0738,
+      "f1": 0.1313,
+      "f2": 0.2466,
+      "mcc": 0.1335,
+      "balanced_accuracy": 0.6637,
+      "far": 0.9262,
+      "fpr": 0.2672,
+      "csi": 0.0703,
+      "brier": 0.0334,
+      "brier_skill_score": -0.0002,
+      "ece": 0.0129,
+      "confusion_matrix": {
+        "tp": 22,
+        "fp": 276,
+        "tn": 757,
+        "fn": 15
+      }
+    },
+    "Kolhapur": {
+      "n_total": 1070,
+      "n_pos": 72,
+      "n_neg": 998,
+      "threshold": 0.06,
+      "no_skill_pr_auc": 0.06729,
+      "pr_auc": 0.1938,
+      "roc_auc": 0.6908,
+      "recall": 0.3056,
+      "precision": 0.2178,
+      "f1": 0.2543,
+      "f2": 0.2828,
+      "mcc": 0.194,
+      "balanced_accuracy": 0.6132,
+      "far": 0.7822,
+      "fpr": 0.0792,
+      "csi": 0.1457,
+      "brier": 0.0624,
+      "brier_skill_score": 0.0062,
+      "ece": 0.0451,
+      "confusion_matrix": {
+        "tp": 22,
+        "fp": 79,
+        "tn": 919,
+        "fn": 50
+      }
+    },
+    "Rudraprayag": {
+      "n_total": 1070,
+      "n_pos": 41,
+      "n_neg": 1029,
+      "threshold": 0.06,
+      "no_skill_pr_auc": 0.03832,
+      "pr_auc": 0.0763,
+      "roc_auc": 0.7215,
+      "recall": 0.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "f2": 0.0,
+      "mcc": -0.0221,
+      "balanced_accuracy": 0.4937,
+      "far": 1.0,
+      "fpr": 0.0126,
+      "csi": 0.0,
+      "brier": 0.0379,
+      "brier_skill_score": -0.028,
+      "ece": 0.0334,
+      "confusion_matrix": {
+        "tp": 0,
+        "fp": 13,
+        "tn": 1016,
+        "fn": 41
+      }
+    }
+  },
+  "landmark_case_studies": [
+    {
+      "case": "Kolhapur Aug 2019",
+      "hazard": "flood",
+      "in_test_set": true,
+      "window": "2019-08-05..2019-08-12",
+      "recorded_event_days": 4,
+      "peak_predicted_prob": 0.1484,
+      "peak_date": "2019-08-05",
+      "mean_predicted_prob": 0.1184
+    },
+    {
+      "case": "Kolhapur Jul 2021",
+      "hazard": "flood",
+      "in_test_set": true,
+      "window": "2021-07-21..2021-07-26",
+      "recorded_event_days": 5,
+      "peak_predicted_prob": 0.095,
+      "peak_date": "2021-07-21",
+      "mean_predicted_prob": 0.079
+    }
+  ],
+  "shap": {
+    "top_shap_features": [
+      {
+        "feature": "region_group",
+        "mean_abs_shap": 0.62456
+      },
+      {
+        "feature": "rain_d1",
+        "mean_abs_shap": 0.35219
+      },
+      {
+        "feature": "consecutive_wet_days",
+        "mean_abs_shap": 0.2913
+      },
+      {
+        "feature": "et0_7d_sum",
+        "mean_abs_shap": 0.26521
+      },
+      {
+        "feature": "doy_sin",
+        "mean_abs_shap": 0.14828
+      },
+      {
+        "feature": "rain_3d",
+        "mean_abs_shap": 0.14111
+      },
+      {
+        "feature": "dist_river_segments_per_100km2",
+        "mean_abs_shap": 0.12648
+      },
+      {
+        "feature": "rain_ratio_3d_30d",
+        "mean_abs_shap": 0.09118
+      },
+      {
+        "feature": "dist_low_lying_hand_lt5m_pct",
+        "mean_abs_shap": 0.06903
+      },
+      {
+        "feature": "dist_slope_mean_deg",
+        "mean_abs_shap": 0.05889
+      },
+      {
+        "feature": "doy_cos",
+        "mean_abs_shap": 0.05793
+      },
+      {
+        "feature": "dist_hand_mean_m",
+        "mean_abs_shap": 0.0513
+      }
+    ],
+    "top_permutation_features": [
+      {
+        "feature": "rain_d1",
+        "perm_importance_mean": 0.010542636034226416,
+        "perm_importance_std": 0.011932751330346237
+      },
+      {
+        "feature": "rain_7d",
+        "perm_importance_mean": 0.006734741269220324,
+        "perm_importance_std": 0.001410161123053851
+      },
+      {
+        "feature": "rain_3d",
+        "perm_importance_mean": 0.006284424995018789,
+        "perm_importance_std": 0.00536873333100077
+      },
+      {
+        "feature": "consecutive_wet_days",
+        "perm_importance_mean": 0.005170308979008375,
+        "perm_importance_std": 0.005923909681371368
+      },
+      {
+        "feature": "et0_7d_sum",
+        "perm_importance_mean": 0.005092833499435156,
+        "perm_importance_std": 0.012905514073923026
+      },
+      {
+        "feature": "rain_ratio_3d_30d",
+        "perm_importance_mean": 0.004838728138136161,
+        "perm_importance_std": 0.0032159527997182415
+      },
+      {
+        "feature": "rain_15d",
+        "perm_importance_mean": 0.0031574981207583954,
+        "perm_importance_std": 0.001965286734028155
+      },
+      {
+        "feature": "dist_low_lying_hand_lt5m_pct",
+        "perm_importance_mean": 0.0003749374889987056,
+        "perm_importance_std": 0.0048131410279691035
+      },
+      {
+        "feature": "dist_elev_mean_m",
+        "perm_importance_mean": 0.0001905560141909901,
+        "perm_importance_std": 0.00020286348621138939
+      },
+      {
+        "feature": "dist_slope_mean_deg",
+        "perm_importance_mean": 0.000162027456287539,
+        "perm_importance_std": 0.0003736006663863025
+      }
+    ],
+    "physics_sanity_checks": [
+      {
+        "feature": "rain_3d",
+        "expected_direction": "positive (+)",
+        "shap_value_corr": 0.821,
+        "agrees_with_physics": true
+      },
+      {
+        "feature": "rain_7d",
+        "expected_direction": "positive (+)",
+        "shap_value_corr": 0.781,
+        "agrees_with_physics": true
+      },
+      {
+        "feature": "upstream_rain_3d",
+        "expected_direction": "positive (+)",
+        "shap_value_corr": 0.683,
+        "agrees_with_physics": true
+      },
+      {
+        "feature": "id_threshold_ratio",
+        "expected_direction": "positive (+)",
+        "shap_value_corr": 0.0,
+        "agrees_with_physics": true
+      }
+    ]
+  },
+  "training_date": "2026-12-03T21:50:46Z",
+  "training_data_path": "flood_nowcast_dataset.parquet",
+  "training_data_sha256": "2271428098c18b9064f30b88133e5163e6d39aadb107fe2bfe4528be0ce5d88b",
+  "git_commit": "989ef3c",
+  "onnx_export": {
+    "exported": false,
+    "reason": "ONNX conversion skipped cleanly: NotImplementedError: No registered models, no known allowed options for model 'Pipeline'."
+  }
+}

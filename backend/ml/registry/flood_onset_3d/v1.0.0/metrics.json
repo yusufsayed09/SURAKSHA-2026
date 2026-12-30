@@ -1,0 +1,408 @@
+{
+  "task": "flood_onset_3d",
+  "best_model": "SoftVote(Top3)",
+  "test_start_date": "2019-01-01",
+  "cv_pr_auc": 0.063,
+  "cv_table": [
+    {
+      "model": "Climatology (no-skill)",
+      "cv_pr_auc": 0.0137,
+      "notes": "Constant base rate"
+    },
+    {
+      "model": "Existing Rule Baseline",
+      "cv_pr_auc": 0.0187,
+      "notes": "Fixed thresholds"
+    },
+    {
+      "model": "logistic_regression",
+      "cv_pr_auc": 0.0482,
+      "notes": "monotone=False, smote=False, cal=isotonic"
+    },
+    {
+      "model": "random_forest",
+      "cv_pr_auc": 0.0602,
+      "notes": "monotone=False, smote=False, cal=isotonic"
+    },
+    {
+      "model": "extra_trees",
+      "cv_pr_auc": 0.0569,
+      "notes": "monotone=False, smote=False, cal=isotonic"
+    },
+    {
+      "model": "lightgbm",
+      "cv_pr_auc": 0.063,
+      "notes": "monotone=True, smote=True, cal=isotonic"
+    },
+    {
+      "model": "xgboost",
+      "cv_pr_auc": 0.0606,
+      "notes": "monotone=False, smote=False, cal=isotonic"
+    },
+    {
+      "model": "catboost",
+      "cv_pr_auc": 0.0584,
+      "notes": "monotone=False, smote=False, cal=isotonic"
+    },
+    {
+      "model": "SoftVote(Top3)",
+      "cv_pr_auc": 0.0692,
+      "notes": "lightgbm,xgboost,random_forest"
+    },
+    {
+      "model": "Stacking(LogReg)",
+      "cv_pr_auc": 0.0695,
+      "notes": "OOF meta-learner"
+    }
+  ],
+  "test_metrics": {
+    "n_total": 27820,
+    "n_pos": 596,
+    "n_neg": 27224,
+    "threshold": 0.0327,
+    "no_skill_pr_auc": 0.02142,
+    "pr_auc": 0.0658,
+    "roc_auc": 0.7102,
+    "recall": 0.3104,
+    "precision": 0.0749,
+    "f1": 0.1206,
+    "f2": 0.1905,
+    "mcc": 0.1152,
+    "balanced_accuracy": 0.6132,
+    "far": 0.9251,
+    "fpr": 0.084,
+    "csi": 0.0642,
+    "brier": 0.0207,
+    "brier_skill_score": 0.0146,
+    "ece": 0.0081,
+    "confusion_matrix": {
+      "tp": 185,
+      "fp": 2286,
+      "tn": 24938,
+      "fn": 411
+    }
+  },
+  "test_cis": {
+    "pr_auc": [
+      0.0558,
+      0.0814
+    ],
+    "roc_auc": [
+      0.6861,
+      0.7333
+    ],
+    "recall": [
+      0.276,
+      0.3495
+    ],
+    "precision": [
+      0.0647,
+      0.0862
+    ],
+    "f1": [
+      0.1052,
+      0.1375
+    ],
+    "brier": [
+      0.0189,
+      0.0221
+    ]
+  },
+  "baseline_test_metrics": {
+    "n_total": 27820,
+    "n_pos": 596,
+    "n_neg": 27224,
+    "threshold": 0.5,
+    "no_skill_pr_auc": 0.02142,
+    "pr_auc": 0.041,
+    "roc_auc": 0.6073,
+    "recall": 0.0872,
+    "precision": 0.0867,
+    "f1": 0.087,
+    "f2": 0.0871,
+    "mcc": 0.0669,
+    "balanced_accuracy": 0.5336,
+    "far": 0.9133,
+    "fpr": 0.0201,
+    "csi": 0.0455,
+    "brier": 0.0672,
+    "brier_skill_score": -2.2032,
+    "ece": 0.1942,
+    "confusion_matrix": {
+      "tp": 52,
+      "fp": 548,
+      "tn": 26676,
+      "fn": 544
+    }
+  },
+  "district_breakdown": {
+    "Kodagu": {
+      "n_total": 1070,
+      "n_pos": 21,
+      "n_neg": 1049,
+      "threshold": 0.0327,
+      "no_skill_pr_auc": 0.01963,
+      "pr_auc": 0.0359,
+      "roc_auc": 0.6704,
+      "recall": 0.1429,
+      "precision": 0.0429,
+      "f1": 0.0659,
+      "f2": 0.0974,
+      "mcc": 0.0443,
+      "balanced_accuracy": 0.5395,
+      "far": 0.9571,
+      "fpr": 0.0639,
+      "csi": 0.0341,
+      "brier": 0.0192,
+      "brier_skill_score": 0.004,
+      "ece": 0.0029,
+      "confusion_matrix": {
+        "tp": 3,
+        "fp": 67,
+        "tn": 982,
+        "fn": 18
+      }
+    },
+    "Wayanad": {
+      "n_total": 1070,
+      "n_pos": 78,
+      "n_neg": 992,
+      "threshold": 0.0327,
+      "no_skill_pr_auc": 0.0729,
+      "pr_auc": 0.1748,
+      "roc_auc": 0.6701,
+      "recall": 0.641,
+      "precision": 0.1214,
+      "f1": 0.2041,
+      "f2": 0.3453,
+      "mcc": 0.1475,
+      "balanced_accuracy": 0.6381,
+      "far": 0.8786,
+      "fpr": 0.3649,
+      "csi": 0.1136,
+      "brier": 0.0673,
+      "brier_skill_score": 0.0036,
+      "ece": 0.0425,
+      "confusion_matrix": {
+        "tp": 50,
+        "fp": 362,
+        "tn": 630,
+        "fn": 28
+      }
+    },
+    "Kolhapur": {
+      "n_total": 1070,
+      "n_pos": 32,
+      "n_neg": 1038,
+      "threshold": 0.0327,
+      "no_skill_pr_auc": 0.02991,
+      "pr_auc": 0.0747,
+      "roc_auc": 0.6447,
+      "recall": 0.125,
+      "precision": 0.1481,
+      "f1": 0.1356,
+      "f2": 0.129,
+      "mcc": 0.1117,
+      "balanced_accuracy": 0.5514,
+      "far": 0.8519,
+      "fpr": 0.0222,
+      "csi": 0.0727,
+      "brier": 0.0291,
+      "brier_skill_score": -0.0031,
+      "ece": 0.02,
+      "confusion_matrix": {
+        "tp": 4,
+        "fp": 23,
+        "tn": 1015,
+        "fn": 28
+      }
+    },
+    "Rudraprayag": {
+      "n_total": 1070,
+      "n_pos": 25,
+      "n_neg": 1045,
+      "threshold": 0.0327,
+      "no_skill_pr_auc": 0.02336,
+      "pr_auc": 0.0632,
+      "roc_auc": 0.7906,
+      "recall": 0.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "f2": 0.0,
+      "mcc": 0.0,
+      "balanced_accuracy": 0.5,
+      "far": 0.0,
+      "fpr": 0.0,
+      "csi": 0.0,
+      "brier": 0.0231,
+      "brier_skill_score": -0.0111,
+      "ece": 0.0189,
+      "confusion_matrix": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 1045,
+        "fn": 25
+      }
+    }
+  },
+  "landmark_case_studies": [
+    {
+      "case": "Kolhapur Aug 2019",
+      "hazard": "flood",
+      "in_test_set": true,
+      "window": "2019-08-05..2019-08-12",
+      "recorded_event_days": 0,
+      "peak_predicted_prob": 0.0376,
+      "peak_date": "2019-08-08",
+      "mean_predicted_prob": 0.0266
+    },
+    {
+      "case": "Kolhapur Jul 2021",
+      "hazard": "flood",
+      "in_test_set": true,
+      "window": "2021-07-21..2021-07-26",
+      "recorded_event_days": 2,
+      "peak_predicted_prob": 0.0376,
+      "peak_date": "2021-07-24",
+      "mean_predicted_prob": 0.0294
+    }
+  ],
+  "shap": {
+    "top_shap_features": [
+      {
+        "feature": "consecutive_wet_days",
+        "mean_abs_shap": 0.45493
+      },
+      {
+        "feature": "region_group",
+        "mean_abs_shap": 0.19677
+      },
+      {
+        "feature": "rain_d1",
+        "mean_abs_shap": 0.18446
+      },
+      {
+        "feature": "dist_river_segments_per_100km2",
+        "mean_abs_shap": 0.11126
+      },
+      {
+        "feature": "et0_7d_sum",
+        "mean_abs_shap": 0.10398
+      },
+      {
+        "feature": "rain_3d",
+        "mean_abs_shap": 0.09243
+      },
+      {
+        "feature": "doy_sin",
+        "mean_abs_shap": 0.03974
+      },
+      {
+        "feature": "dist_low_lying_hand_lt5m_pct",
+        "mean_abs_shap": 0.03555
+      },
+      {
+        "feature": "day_of_monsoon",
+        "mean_abs_shap": 0.03316
+      },
+      {
+        "feature": "dist_hand_mean_m",
+        "mean_abs_shap": 0.03047
+      },
+      {
+        "feature": "dist_elev_mean_m",
+        "mean_abs_shap": 0.02136
+      },
+      {
+        "feature": "dist_slope_mean_deg",
+        "mean_abs_shap": 0.02096
+      }
+    ],
+    "top_permutation_features": [
+      {
+        "feature": "rain_d1",
+        "perm_importance_mean": 0.08712777594763729,
+        "perm_importance_std": 0.008138375348568653
+      },
+      {
+        "feature": "consecutive_wet_days",
+        "perm_importance_mean": 0.032665431699570355,
+        "perm_importance_std": 0.013435261311804697
+      },
+      {
+        "feature": "region_group",
+        "perm_importance_mean": 0.028765402325972755,
+        "perm_importance_std": 0.014612454462008484
+      },
+      {
+        "feature": "dist_river_segments_per_100km2",
+        "perm_importance_mean": 0.02727831380558552,
+        "perm_importance_std": 0.012390646302204402
+      },
+      {
+        "feature": "dist_low_lying_hand_lt5m_pct",
+        "perm_importance_mean": 0.025145165071220797,
+        "perm_importance_std": 0.0068830354393899194
+      },
+      {
+        "feature": "doy_cos",
+        "perm_importance_mean": 0.020028236633384357,
+        "perm_importance_std": 0.006207317529293414
+      },
+      {
+        "feature": "dist_elev_mean_m",
+        "perm_importance_mean": 0.012403888959682429,
+        "perm_importance_std": 0.002834991488752948
+      },
+      {
+        "feature": "rain_3d",
+        "perm_importance_mean": 0.011988353614624558,
+        "perm_importance_std": 0.0022884088084177273
+      },
+      {
+        "feature": "day_of_monsoon",
+        "perm_importance_mean": 0.011865041356832995,
+        "perm_importance_std": 0.008887475136985607
+      },
+      {
+        "feature": "upstream_rain_3d",
+        "perm_importance_mean": 0.01140226634776984,
+        "perm_importance_std": 0.002515450694934457
+      }
+    ],
+    "physics_sanity_checks": [
+      {
+        "feature": "rain_3d",
+        "expected_direction": "positive (+)",
+        "shap_value_corr": 0.619,
+        "agrees_with_physics": true
+      },
+      {
+        "feature": "rain_7d",
+        "expected_direction": "positive (+)",
+        "shap_value_corr": 0.75,
+        "agrees_with_physics": true
+      },
+      {
+        "feature": "upstream_rain_3d",
+        "expected_direction": "positive (+)",
+        "shap_value_corr": 0.487,
+        "agrees_with_physics": true
+      },
+      {
+        "feature": "id_threshold_ratio",
+        "expected_direction": "positive (+)",
+        "shap_value_corr": 0.548,
+        "agrees_with_physics": true
+      }
+    ]
+  },
+  "training_date": "2026-12-03T21:56:28Z",
+  "training_data_path": "flood_nowcast_dataset.parquet",
+  "training_data_sha256": "2271428098c18b9064f30b88133e5163e6d39aadb107fe2bfe4528be0ce5d88b",
+  "git_commit": "989ef3c",
+  "onnx_export": {
+    "exported": false,
+    "reason": "ONNX conversion skipped cleanly: MissingShapeCalculator: Unable to find a shape calculator for type '<class 'ml.models.ensemble.SoftVotingEnsemble'>'.\nIt usually means the pipeline being converted contains a\ntransformer or a predictor with no corresponding converter\nimplemented in sklearn-onnx. If the converted is implemented\nin another library, you need to register\nthe converted so that it can be used by sklearn-onnx (function\nupdate_registered_converter). If the model is not yet covered\nby sklearn-onnx, you may raise an issue to\nhttps://github.com/onnx/sklearn-onnx/issues\nto get the converter implemented or even contribute to the\nproject. If the model is a custom model, a new converter must\nbe implemented. Examples can be found in the gallery.\n"
+  }
+}

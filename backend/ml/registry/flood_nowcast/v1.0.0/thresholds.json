@@ -1,0 +1,20 @@
+{
+  "task": "flood_nowcast",
+  "version": "v1.0.0",
+  "calibration": {
+    "chosen_method": "isotonic",
+    "before_brier": 0.0436,
+    "before_ece": 0.1031,
+    "after_brier": 0.0178,
+    "after_ece": 0.0,
+    "platt_brier": 0.0181,
+    "isotonic_brier": 0.0178
+  },
+  "operating_threshold": 0.06,
+  "critical_threshold": 0.20,
+  "high_threshold": 0.06,
+  "moderate_threshold": 0.05,
+  "best_val_f2_threshold": 0.06,
+  "recall_target": 0.85,
+  "recall_target_met": true
+}

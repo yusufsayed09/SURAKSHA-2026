@@ -1,0 +1,107 @@
+seed: 42
+model_version: "v1.0.0"
+
+paths:
+  raw_dir: "ml/data/raw"
+  interim_dir: "ml/data/interim"
+  processed_dir: "ml/data/processed"
+  registry_dir: "ml/registry"
+  reports_dir: "ml/reports"
+  mlruns_dir: "mlruns"
+  legacy_raw_dir: "data/raw"
+  docs_data_sources: "../docs/ml/DATA_SOURCES.md"
+
+focus_districts:
+  - id: "ka-kodagu"
+    name: "Kodagu"
+    state: "Karnataka"
+    lgd_code: "577"
+    census_code: "576"
+    region_group: "western_ghats"
+    bbox: [75.35, 11.98, 76.06, 12.86]
+    upstream_basin_bbox: [75.35, 11.98, 76.06, 12.86]
+    aliases: ["kodagu", "coorg", "kodagu (coorg)"]
+    primary_hazards: ["landslide", "flood"]
+  - id: "kl-wayanad"
+    name: "Wayanad"
+    state: "Kerala"
+    lgd_code: "589"
+    census_code: "590"
+    region_group: "western_ghats"
+    bbox: [75.77, 11.44, 76.44, 11.98]
+    upstream_basin_bbox: [75.77, 11.44, 76.44, 11.98]
+    aliases: ["wayanad", "wynad"]
+    primary_hazards: ["landslide", "flood"]
+  - id: "mh-kolhapur"
+    name: "Kolhapur"
+    state: "Maharashtra"
+    lgd_code: "530"
+    census_code: "530"
+    region_group: "western_ghats"
+    bbox: [73.70, 15.72, 74.74, 17.28]
+    upstream_basin_bbox: [73.55, 15.65, 74.55, 17.50]
+    aliases: ["kolhapur", "kolhapur (panchganga)"]
+    primary_hazards: ["flood", "landslide"]
+  - id: "uk-rudraprayag"
+    name: "Rudraprayag"
+    state: "Uttarakhand"
+    lgd_code: "572"
+    census_code: "58"
+    region_group: "himalayas"
+    bbox: [78.80, 30.18, 79.39, 30.82]
+    upstream_basin_bbox: [78.80, 30.18, 79.65, 31.05]
+    aliases: ["rudraprayag", "rudra prayag", "kedarnath"]
+    primary_hazards: ["landslide", "flood"]
+
+# Neighboring ecologically/hydrologically similar districts pooled ONLY for model training
+# (so leave-one-district-out and spatial block CV stay strictly leakage-free)
+neighbor_districts:
+  # Western Ghats & Upper Krishna / Cauvery basin
+  - { id: "ka-dakshina_kannada", name: "Dakshina Kannada", state: "Karnataka", region_group: "western_ghats", aliases: ["dakshina kannada", "south kanara", "mangalore"] }
+  - { id: "ka-chikmagalur", name: "Chikmagalur", state: "Karnataka", region_group: "western_ghats", aliases: ["chikmagalur", "chikkamagaluru"] }
+  - { id: "ka-hassan", name: "Hassan", state: "Karnataka", region_group: "western_ghats", aliases: ["hassan"] }
+  - { id: "ka-shimoga", name: "Shimoga", state: "Karnataka", region_group: "western_ghats", aliases: ["shimoga", "shivamogga"] }
+  - { id: "ka-udupi", name: "Udupi", state: "Karnataka", region_group: "western_ghats", aliases: ["udupi"] }
+  - { id: "ka-uttara_kannada", name: "Uttara Kannada", state: "Karnataka", region_group: "western_ghats", aliases: ["uttara kannada", "north kanara"] }
+  - { id: "kl-kozhikode", name: "Kozhikode", state: "Kerala", region_group: "western_ghats", aliases: ["kozhikode", "calicut"] }
+  - { id: "kl-malappuram", name: "Malappuram", state: "Kerala", region_group: "western_ghats", aliases: ["malappuram"] }
+  - { id: "kl-kannur", name: "Kannur", state: "Kerala", region_group: "western_ghats", aliases: ["kannur", "cannanore"] }
+  - { id: "kl-idukki", name: "Idukki", state: "Kerala", region_group: "western_ghats", aliases: ["idukki"] }
+  - { id: "tn-the_nilgiris", name: "The Nilgiris", state: "Tamil Nadu", region_group: "western_ghats", aliases: ["the nilgiris", "nilgiris"] }
+  - { id: "mh-satara", name: "Satara", state: "Maharashtra", region_group: "western_ghats", aliases: ["satara"] }
+  - { id: "mh-sangli", name: "Sangli", state: "Maharashtra", region_group: "western_ghats", aliases: ["sangli"] }
+  - { id: "mh-ratnagiri", name: "Ratnagiri", state: "Maharashtra", region_group: "western_ghats", aliases: ["ratnagiri"] }
+  - { id: "mh-sindhudurg", name: "Sindhudurg", state: "Maharashtra", region_group: "western_ghats", aliases: ["sindhudurg"] }
+  # Garhwal & Kumaon Himalayas
+  - { id: "uk-chamoli", name: "Chamoli", state: "Uttarakhand", region_group: "himalayas", aliases: ["chamoli", "joshimath"] }
+  - { id: "uk-tehri_garhwal", name: "Tehri Garhwal", state: "Uttarakhand", region_group: "himalayas", aliases: ["tehri garhwal", "tehri"] }
+  - { id: "uk-uttarkashi", name: "Uttarkashi", state: "Uttarakhand", region_group: "himalayas", aliases: ["uttarkashi", "uttarakashi"] }
+  - { id: "uk-garhwal", name: "Garhwal", state: "Uttarakhand", region_group: "himalayas", aliases: ["garhwal", "pauri garhwal", "pauri"] }
+  - { id: "uk-pithoragarh", name: "Pithoragarh", state: "Uttarakhand", region_group: "himalayas", aliases: ["pithoragarh"] }
+  - { id: "uk-bageshwar", name: "Bageshwar", state: "Uttarakhand", region_group: "himalayas", aliases: ["bageshwar"] }
+  - { id: "uk-nainital", name: "Nainital", state: "Uttarakhand", region_group: "himalayas", aliases: ["nainital"] }
+
+dates:
+  weather_start: "2007-01-01"
+  weather_end: "2024-11-30"
+  nowcast_start_year: 2007
+  nowcast_end_year: 2024
+  monsoon_months: [5, 6, 7, 8, 9, 10, 11]  # May-Nov covers SW + NE monsoon
+  landslide_temporal_test_start: "2018-01-01" # Test 2018-2024 (81 landslides incl. Kodagu 2018, Kolhapur 2019/2021, Wayanad 2024)
+  flood_temporal_test_start: "2019-01-01"     # Test 2019-2023 (299 floods incl. Kolhapur 2019/2021, Wayanad 2019/2020)
+  temporal_test_start: "2019-01-01"
+  purge_gap_days: 30                      # Matches longest antecedent window
+
+spatial:
+  susceptibility_grid_m: 250              # 250 m for district-wide tractability & GeoTIFF/GeoJSON export
+  susceptibility_focus_grid_m: 250
+  spatial_block_km: 10.0                  # 10 km spatial blocks for spatial CV
+  negative_buffer_m: 750.0                # Exclude 750 m around recorded landslides when sampling negatives
+  susceptibility_ratios: [1, 5, 10]
+  default_neg_pos_ratio: 5
+
+tuning:
+  optuna_trials: 50
+  cv_folds: 4
+  recall_target_critical: 0.85
+  bootstrap_samples: 500

@@ -1,0 +1,317 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Light mode: brighter atmospheric storm glass overlay with crisp white typography */
+  :root {
+    --background: 222 47% 9%;
+    --foreground: 210 40% 98%;
+    --card: 222 38% 14%;
+    --card-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 217 30% 22%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 28% 20%;
+    --muted-foreground: 215 24% 80%;
+    --accent: 217 28% 26%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 78% 58%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 215 30% 78% / 0.22;
+    --input: 215 30% 78% / 0.25;
+    --ring: 210 40% 92%;
+    --radius: 1.25rem;
+  }
+
+  /* Dark mode: deeper storm night overlay and smoked glass surfaces */
+  .dark {
+    --background: 222 52% 6%;
+    --foreground: 210 40% 98%;
+    --card: 222 48% 10%;
+    --card-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 217 36% 16%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 36% 15%;
+    --muted-foreground: 215 22% 76%;
+    --accent: 217 36% 22%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 78% 58%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 215 30% 85% / 0.16;
+    --input: 215 30% 85% / 0.2;
+    --ring: 213 27% 86%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    background-color: #0b1322;
+    background-image: url('/bg/storm.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+  }
+
+  body {
+    @apply bg-transparent text-foreground font-sans antialiased min-h-screen;
+  }
+
+  /* Ensure native select dropdown menus stay readable over glass themes on Windows */
+  select option {
+    background-color: #0f172a;
+    color: #f8fafc;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply rounded-3xl border border-white/20 bg-white/10 text-white backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.32)];
+  }
+  .dark .glass-panel {
+    @apply border-white/15 bg-slate-950/45 shadow-[0_14px_44px_rgba(0,0,0,0.52)];
+  }
+  .glass-pill {
+    @apply rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition-colors hover:bg-white/20;
+  }
+  .glass-input {
+    @apply rounded-xl border border-white/25 bg-white/10 text-white placeholder:text-white/55 backdrop-blur-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/45;
+  }
+}
+
+/* Muted dark-slate Leaflet map styling & custom popups */
+.leaflet-container {
+  font-family:
+    'Inter',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background: #0f172a;
+  z-index: 1;
+}
+
+.leaflet-tile-pane {
+  filter: brightness(0.72) contrast(1.1) saturate(0.62);
+}
+
+.dark .leaflet-tile-pane {
+  filter: brightness(0.62) contrast(1.16) saturate(0.55);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 16px;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.35);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.leaflet-control-zoom {
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  border-radius: 14px !important;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+}
+
+.leaflet-control-zoom a {
+  background: rgba(15, 23, 42, 0.85) !important;
+  color: #f8fafc !important;
+  border-bottom-color: rgba(255, 255, 255, 0.16) !important;
+  backdrop-filter: blur(8px);
+}
+
+.leaflet-control-zoom a:hover {
+  background: rgba(30, 41, 59, 0.95) !important;
+  color: #ffffff !important;
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.65);
+  outline-offset: 2px;
+}
+
+@keyframes stormRainDrift {
+  0% {
+    transform: translate3d(0, -120px, 0);
+  }
+  100% {
+    transform: translate3d(-40px, 120px, 0);
+  }
+}
+
+.storm-rain-overlay {
+  opacity: 0.08;
+  background-image: repeating-linear-gradient(
+    108deg,
+    transparent 0px,
+    transparent 26px,
+    rgba(226, 232, 240, 0.45) 26px,
+    rgba(226, 232, 240, 0.45) 27px
+  );
+  background-size: 160px 240px;
+  top: -140px;
+  right: -60px;
+  bottom: -140px;
+  left: -60px;
+  will-change: transform;
+  animation: stormRainDrift 1.4s linear infinite;
+}
+
+@keyframes skeletonShimmer {
+  0% {
+    transform: translate3d(-120%, 0, 0);
+  }
+  100% {
+    transform: translate3d(120%, 0, 0);
+  }
+}
+
+.skeleton-shimmer-bar {
+  will-change: transform;
+  animation: skeletonShimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes surakshaPulseStroke {
+  0%,
+  100% {
+    stroke-opacity: 0.95;
+    stroke-width: 3;
+  }
+  50% {
+    stroke-opacity: 0.38;
+    stroke-width: 6;
+  }
+}
+
+path.red-zone-pulse {
+  animation: surakshaPulseStroke 2.6s ease-in-out infinite;
+}
+
+@keyframes redZoneOuterRing {
+  0%,
+  100% {
+    stroke-opacity: 0.85;
+    stroke-width: 2;
+  }
+  50% {
+    stroke-opacity: 0.18;
+    stroke-width: 9;
+  }
+}
+
+path.red-zone-ring-pulse {
+  animation: redZoneOuterRing 2.6s ease-in-out infinite;
+}
+
+@keyframes routeDashFlowWater {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@keyframes routeDashFlowAir {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+@keyframes routeDashFlowLand {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -44;
+  }
+}
+
+path.route-flow-water {
+  animation: routeDashFlowWater 1.3s linear infinite;
+}
+
+path.route-flow-air {
+  animation: routeDashFlowAir 1s linear infinite;
+}
+
+path.route-flow-land {
+  animation: routeDashFlowLand 1.6s linear infinite;
+}
+
+@keyframes simPulseRing {
+  0% {
+    stroke-opacity: 0.9;
+    fill-opacity: 0.28;
+  }
+  50% {
+    stroke-opacity: 0.4;
+    fill-opacity: 0.12;
+  }
+  100% {
+    stroke-opacity: 0.9;
+    fill-opacity: 0.28;
+  }
+}
+
+path.sim-impact-ring {
+  animation: simPulseRing 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .storm-rain-overlay,
+  .skeleton-shimmer-bar,
+  .animate-pulse,
+  .animate-ping,
+  path.red-zone-pulse,
+  path.red-zone-ring-pulse,
+  path.route-flow-water,
+  path.route-flow-air,
+  path.route-flow-land,
+  path.sim-impact-ring {
+    animation: none !important;
+  }
+}
+
+/* Print styles for Authority Reports */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+  }
+  .print-only-full {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #000000 !important;
+  }
+  .print-only-full * {
+    color: #000000 !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+  }
+  body.printing-drawer .print-hide-when-drawer {
+    display: none !important;
+  }
+  body.printing-drawer .print-drawer-sheet {
+    display: block !important;
+    color: #000000 !important;
+    background: #ffffff !important;
+  }
+}
