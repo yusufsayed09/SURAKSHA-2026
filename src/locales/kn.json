@@ -97,7 +97,7 @@
     "shelterCapacity": "ಆಶ್ರಯ ಸಾಮರ್ಥ್ಯ ಮತ್ತು ಬೇಡಿಕೆ",
     "overcrowdedShelters": "ತುಂಬಿದ / ಅತಿ ದಟ್ಟಣೆ ಆಶ್ರಯಗಳು",
     "availableResources": "ಲಭ್ಯವಿರುವ ರಕ್ಷಣಾ ಸಂಪನ್ಮೂಲ",
-    "activeAlerts": "ಸಕ್ರಿಯ ಗಂಭೀರ/ಹೆಚ್ಚಿನ ಎಚ್ಚರಿಕೆಗಳು",
+    "activeAlerts": "ಸಕ್ರಿಯ ಅಪಾಯ ಸಲಹೆಗಳು",
     "autoRefresh": "ಸ್ವಯಂ-ರಿಫ್ರೆಶ್: 30 ಸೆ."
   },
   "map": {

@@ -1,3 +1,4 @@
+
 import { memo, useMemo } from 'react';
 import L from 'leaflet';
 import { Marker, Popup } from 'react-leaflet';
@@ -16,6 +17,42 @@ export interface ShelterProjectedStat {
 }
 
 const shelterIconCache = new Map<string, L.DivIcon>();
+
+const destinationIcon = L.divIcon({
+  className: 'suraksha-destination-marker',
+  html: `
+    <div style="
+      display:flex;
+      align-items:center;
+      gap:6px;
+      background:#0f766e;
+      color:#fff;
+      border:3px solid #fff;
+      border-radius:24px;
+      padding:7px 11px;
+      font-size:11px;
+      font-weight:800;
+      letter-spacing:0.4px;
+      white-space:nowrap;
+      box-shadow:0 3px 12px rgba(0,0,0,0.55);
+    ">
+      <span style="
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        width:19px;
+        height:19px;
+        border-radius:50%;
+        background:#fff;
+        color:#0f766e;
+        font-size:12px;
+      ">D</span>
+      DESTINATION
+    </div>
+  `,
+  iconSize: [126, 38],
+  iconAnchor: [63, 19],
+});
 
 function getShelterColor(shelter: Shelter, stat?: ShelterProjectedStat): string {
   if (shelter.status === 'full' || shelter.status === 'closed') return '#dc2626';
@@ -44,6 +81,7 @@ function getShelterDivIcon(shelter: Shelter, stat?: ShelterProjectedStat): L.Div
     iconSize: [width, 24],
     iconAnchor: [width / 2, 12],
   });
+
   shelterIconCache.set(key, icon);
   return icon;
 }
@@ -51,6 +89,7 @@ function getShelterDivIcon(shelter: Shelter, stat?: ShelterProjectedStat): L.Div
 export const ShelterMarkers = memo(function ShelterMarkers({
   shelters,
   visible = true,
+  activeShelterId,
   projectedStats,
   isLoading,
   isError,
@@ -60,6 +99,7 @@ export const ShelterMarkers = memo(function ShelterMarkers({
 }: {
   shelters: Shelter[];
   visible?: boolean;
+  activeShelterId?: string | null;
   projectedStats?: Map<string, ShelterProjectedStat>;
   isLoading?: boolean;
   isError?: boolean;
@@ -98,6 +138,14 @@ export const ShelterMarkers = memo(function ShelterMarkers({
     [shelters, projectedStats],
   );
 
+  const selectedShelter = renderedShelters.find(
+    ({ shelter }) => shelter.id === activeShelterId,
+  );
+
+  const otherShelters = renderedShelters.filter(
+    ({ shelter }) => shelter.id !== activeShelterId,
+  );
+
   if (!visible) return null;
 
   return (
@@ -114,9 +162,9 @@ export const ShelterMarkers = memo(function ShelterMarkers({
         />
       )}
 
-      {renderedShelters.length > 0 && (
+      {otherShelters.length > 0 && (
         <MarkerClusterGroup chunkedLoading chunkInterval={100} maxClusterRadius={45}>
-          {renderedShelters.map(
+          {otherShelters.map(
             ({
               shelter,
               stat,
@@ -168,6 +216,59 @@ export const ShelterMarkers = memo(function ShelterMarkers({
             ),
           )}
         </MarkerClusterGroup>
+      )}
+
+      {selectedShelter && (
+        <Marker
+          key={`destination-${selectedShelter.shelter.id}`}
+          position={[
+            selectedShelter.shelter.lat,
+            selectedShelter.shelter.lng,
+          ]}
+          icon={destinationIcon}
+          zIndexOffset={1000}
+          riseOnHover
+        >
+          <Popup>
+            <div className="min-w-[215px] space-y-1.5 text-xs">
+              <p className="font-bold text-teal-700">
+                ROUTE DESTINATION
+              </p>
+              <p className="font-bold text-slate-900">
+                {selectedShelter.shelter.name}
+              </p>
+              <p className="capitalize text-slate-600">
+                {selectedShelter.shelter.type.replace('_', ' ')} ·{' '}
+                {selectedShelter.shelter.district},{' '}
+                {selectedShelter.shelter.state}
+              </p>
+              {selectedShelter.isOverCap && (
+                <p className="rounded bg-red-100 px-2 py-1 font-bold text-red-700">
+                  Over capacity – no new intake
+                </p>
+              )}
+              <div className="rounded bg-slate-100 p-1.5">
+                <p className="font-semibold text-slate-900">
+                  Total: {formatIndianNumber(selectedShelter.projectedOcc)} /{' '}
+                  {formatIndianNumber(selectedShelter.shelter.capacity)} (
+                  {selectedShelter.pct}%)
+                </p>
+                <p className="text-slate-600">
+                  Spaces left: {formatIndianNumber(selectedShelter.remaining)} · Status:{' '}
+                  <span className="font-semibold uppercase">
+                    {selectedShelter.shelter.status}
+                  </span>
+                </p>
+              </div>
+              <p className="text-slate-600">
+                Safe from: {selectedShelter.shelter.isSafeFrom.join(', ')}
+              </p>
+              <p className="text-slate-600">
+                Contact: {selectedShelter.shelter.contact}
+              </p>
+            </div>
+          </Popup>
+        </Marker>
       )}
     </>
   );

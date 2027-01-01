@@ -97,7 +97,7 @@
     "shelterCapacity": "Shelter Capacity vs Demand",
     "overcrowdedShelters": "Full / Overcrowded Shelters",
     "availableResources": "Available Rescue Assets",
-    "activeAlerts": "Active Severe/High Alerts",
+    "activeAlerts": "Active Risk Advisories",
     "autoRefresh": "Auto-refresh: 30s"
   },
   "map": {

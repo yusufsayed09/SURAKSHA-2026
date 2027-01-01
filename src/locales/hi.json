@@ -97,7 +97,7 @@
     "shelterCapacity": "आश्रय क्षमता बनाम मांग",
     "overcrowdedShelters": "भरे / अति-भीड़ वाले आश्रय",
     "availableResources": "उपलब्ध बचाव संसाधन",
-    "activeAlerts": "सक्रिय गंभीर/उच्च अलर्ट",
+    "activeAlerts": "सक्रिय जोखिम परामर्श",
     "autoRefresh": "ऑटो-रिफ्रेश: 30 सेकंड"
   },
   "map": {

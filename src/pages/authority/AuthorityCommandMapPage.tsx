@@ -186,7 +186,7 @@ export function AuthorityCommandMapPage() {
       const inAffected = a.affectedZoneIds?.some((id) => getBackendDistrictId(id) === canonical);
       const inTitleOrMsg = meta?.districtName
         ? a.title.toLowerCase().includes(meta.districtName.toLowerCase()) ||
-          a.message?.toLowerCase().includes(meta.districtName.toLowerCase())
+        a.message?.toLowerCase().includes(meta.districtName.toLowerCase())
         : false;
       return Boolean(inAffected || inTitleOrMsg);
     });
@@ -202,7 +202,7 @@ export function AuthorityCommandMapPage() {
   const rain24h = selectedDistrictZone?.rain24hMm ?? 0;
   const hasSevereOrHigh = Boolean(
     heroSevereAlert &&
-      (heroSevereAlert.severity === 'severe' || heroSevereAlert.severity === 'high'),
+    (heroSevereAlert.severity === 'severe' || heroSevereAlert.severity === 'high'),
   );
 
   const heroTitle = heroSevereAlert
@@ -611,85 +611,86 @@ export function AuthorityCommandMapPage() {
               emptyActionLabel={selectedHazardFilters.length > 0 ? 'Clear Hazard Filters' : undefined}
               onEmptyAction={selectedHazardFilters.length > 0 ? clearHazardFilters : undefined}
             >
-            <IndiaBoundariesLayer
-              statesData={statesGeoQuery.data}
-              districtsData={districtsGeoQuery.data}
-              zones={allZones}
-              showStates={layerVisibility.states}
-              showDistricts={layerVisibility.districts}
-              selectedDistrictId={regionSelection?.kind === 'district' ? regionSelection.id : null}
-              onSelectDistrict={handleSelectDistrict}
-              isLoading={districtsGeoQuery.isLoading || statesGeoQuery.isLoading}
-              isError={districtsGeoQuery.isError}
-              errorMessage={districtsGeoQuery.error?.message}
-              onRetry={() => districtsGeoQuery.refetch()}
-            />
-            <HazardZoneLayer
-              zones={zones}
-              showPolygons={layerVisibility.zones}
-              showIcons={layerVisibility.hazardIcons}
-              selectedZoneId={selectedZoneId}
-              onSelectZone={(id) => {
-                setRegionSelection(null);
-                setCustomRoute(null);
-                setActiveRouteShelterId(null);
-                setSelectedZoneId(id);
-                const z = allZones.find((item) => item.id === id);
-                if (z) setViewport({ center: z.center, zoom: 11 });
-              }}
-              isLoading={zonesQuery.isLoading}
-            />
-            <VillageDotsLayer
-              habitations={habitations}
-              zones={allZones}
-              visible={layerVisibility.villages}
-              selectedVillageId={regionSelection?.kind === 'village' ? regionSelection.id : null}
-              onSelectVillage={handleSelectVillage}
-            />
-            <DensityHeatLayer
-              points={densityPoints}
-              visible={layerVisibility.heatmap}
-              isLoading={densityQuery.isLoading}
-              isError={densityQuery.isError}
-              errorMessage={densityQuery.error?.message}
-              onRetry={() => densityQuery.refetch()}
-              emptyMessage={
-                layerVisibility.heatmap && densityPoints.length === 0
-                  ? 'No population density points available'
-                  : undefined
-              }
-            />
-            <ShelterMarkers
-              shelters={shelters}
-              visible={layerVisibility.shelters}
-              isLoading={sheltersQuery.isLoading}
-              emptyMessage={
-                layerVisibility.shelters && shelters.length === 0
-                  ? 'No shelters returned'
-                  : undefined
-              }
-            />
-            <ResourceMarkers
-              resources={resources}
-              visible={layerVisibility.resources}
-              isLoading={resourcesQuery.isLoading}
-              isError={resourcesQuery.isError}
-              errorMessage={resourcesQuery.error?.message}
-              onRetry={() => resourcesQuery.refetch()}
-              emptyMessage={
-                layerVisibility.resources && resources.length === 0
-                  ? 'No response assets available'
-                  : undefined
-              }
-            />
-            <RouteLayer
-              routes={displayedRoutes}
-              visible={layerVisibility.routes || Boolean(customRoute)}
-              isLoading={evacQuery.isLoading && !customRoute}
-              isError={evacQuery.isError && !customRoute}
-              errorMessage={evacQuery.error?.message}
-              onRetry={() => evacQuery.refetch()}
-            />
+              <IndiaBoundariesLayer
+                statesData={statesGeoQuery.data}
+                districtsData={districtsGeoQuery.data}
+                zones={allZones}
+                showStates={layerVisibility.states}
+                showDistricts={layerVisibility.districts}
+                selectedDistrictId={regionSelection?.kind === 'district' ? regionSelection.id : null}
+                onSelectDistrict={handleSelectDistrict}
+                isLoading={districtsGeoQuery.isLoading || statesGeoQuery.isLoading}
+                isError={districtsGeoQuery.isError}
+                errorMessage={districtsGeoQuery.error?.message}
+                onRetry={() => districtsGeoQuery.refetch()}
+              />
+              <HazardZoneLayer
+                zones={zones}
+                showPolygons={layerVisibility.zones}
+                showIcons={layerVisibility.hazardIcons}
+                selectedZoneId={selectedZoneId}
+                onSelectZone={(id) => {
+                  setRegionSelection(null);
+                  setCustomRoute(null);
+                  setActiveRouteShelterId(null);
+                  setSelectedZoneId(id);
+                  const z = allZones.find((item) => item.id === id);
+                  if (z) setViewport({ center: z.center, zoom: 11 });
+                }}
+                isLoading={zonesQuery.isLoading}
+              />
+              <VillageDotsLayer
+                habitations={habitations}
+                zones={allZones}
+                visible={layerVisibility.villages}
+                selectedVillageId={regionSelection?.kind === 'village' ? regionSelection.id : null}
+                onSelectVillage={handleSelectVillage}
+              />
+              <DensityHeatLayer
+                points={densityPoints}
+                visible={layerVisibility.heatmap}
+                isLoading={densityQuery.isLoading}
+                isError={densityQuery.isError}
+                errorMessage={densityQuery.error?.message}
+                onRetry={() => densityQuery.refetch()}
+                emptyMessage={
+                  layerVisibility.heatmap && densityPoints.length === 0
+                    ? 'No population density points available'
+                    : undefined
+                }
+              />
+              <ShelterMarkers
+                shelters={shelters}
+                visible={layerVisibility.shelters}
+                activeShelterId={activeRouteShelterId}
+                isLoading={sheltersQuery.isLoading}
+                emptyMessage={
+                  layerVisibility.shelters && shelters.length === 0
+                    ? 'No shelters returned'
+                    : undefined
+                }
+              />
+              <ResourceMarkers
+                resources={resources}
+                visible={layerVisibility.resources}
+                isLoading={resourcesQuery.isLoading}
+                isError={resourcesQuery.isError}
+                errorMessage={resourcesQuery.error?.message}
+                onRetry={() => resourcesQuery.refetch()}
+                emptyMessage={
+                  layerVisibility.resources && resources.length === 0
+                    ? 'No response assets available'
+                    : undefined
+                }
+              />
+              <RouteLayer
+                routes={displayedRoutes}
+                visible={layerVisibility.routes || Boolean(customRoute)}
+                isLoading={evacQuery.isLoading && !customRoute}
+                isError={evacQuery.isError && !customRoute}
+                errorMessage={evacQuery.error?.message}
+                onRetry={() => evacQuery.refetch()}
+              />
             </BaseMap>
           </ErrorBoundary>
 
