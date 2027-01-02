@@ -99,13 +99,13 @@ def compute_route_to_shelter(
     fast_mode: bool = False,
 ) -> dict[str, Any]:
     straight_km = round(haversine_km(origin_lat, origin_lng, shelter.latitude, shelter.longitude), 2)
-    high_risk_cells = (
-        db.query(HabitationCell)
-        .filter(HabitationCell.district_name == shelter.district, HabitationCell.risk_score >= 70)
-        .all()
-    )
 
     if requested_mode == "land" and not fast_mode:
+        high_risk_cells = (
+            db.query(HabitationCell)
+            .filter(HabitationCell.district_name == shelter.district, HabitationCell.risk_score >= 70)
+            .all()
+        )
         osrm_routes = _query_osrm_routes(origin_lat, origin_lng, shelter.latitude, shelter.longitude)
         chosen = None
         blocked_warning = None

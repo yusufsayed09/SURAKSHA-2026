@@ -61,7 +61,7 @@ export async function getZones(filters?: ZoneFilters): Promise<HazardZone[]> {
   }
 
   const params = new URLSearchParams();
-  if (filters?.hazards?.length) params.set('hazard', filters.hazards.join(','));
+  if (filters?.hazards?.length) params.set('hazards', filters.hazards.join(','));
   if (filters?.riskLevels?.length) params.set('riskLevel', filters.riskLevels.join(','));
   if (filters?.state) params.set('state', filters.state);
   if (filters?.search) params.set('search', filters.search);

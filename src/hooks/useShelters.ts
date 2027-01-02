@@ -14,11 +14,19 @@ export function useShelters() {
     queryFn: async () => {
       try {
         const data = await getShelters();
-        localStorage.setItem(SHELTERS_CACHE_KEY, JSON.stringify(data));
+        try {
+          localStorage.setItem(SHELTERS_CACHE_KEY, JSON.stringify(data));
+        } catch {
+          // ignore storage quota/privacy restrictions
+        }
         return data;
       } catch (err) {
-        const cached = localStorage.getItem(SHELTERS_CACHE_KEY);
-        if (cached) return JSON.parse(cached) as Shelter[];
+        try {
+          const cached = localStorage.getItem(SHELTERS_CACHE_KEY);
+          if (cached) return JSON.parse(cached) as Shelter[];
+        } catch {
+          // ignore corrupted cache and surface original error
+        }
         throw err;
       }
     },

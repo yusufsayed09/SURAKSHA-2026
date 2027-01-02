@@ -1,9 +1,11 @@
 import { Download, HelpCircle, Printer, ShieldCheck } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { runGreedyShelterAllocation } from '@/algorithms/allocation';
+import { AUTHORITY_REGIONS, isAuthorityRegionKey } from '@/config/regions';
 import { useHabitations, useModelValidation } from '@/hooks/useOperations';
 import { useShelters } from '@/hooks/useShelters';
 import { useZones } from '@/hooks/useZones';
+import { useAppStore } from '@/store/useAppStore';
 import { downloadCsv, formatCompactIndian, formatIndianNumber } from '@/utils/format';
 import { toast } from '@/lib/toast';
 import { MlNowcastPanel } from '@/components/common/MlStatus';
@@ -22,6 +24,12 @@ export function AuthorityReportsPage() {
   const sheltersQuery = useShelters();
   const habsQuery = useHabitations();
   const validationQuery = useModelValidation();
+  const selectedRegion = useAppStore((s) => s.selectedRegion);
+  const activeMlDistrict = isAuthorityRegionKey(selectedRegion)
+    ? (AUTHORITY_REGIONS[selectedRegion].districtName ?? 'Kolhapur')
+    : 'Kolhapur';
+  const activeMlHazard: 'flood' | 'landslide' =
+    activeMlDistrict === 'Kolhapur' ? 'flood' : 'landslide';
 
   if (zonesQuery.isLoading || sheltersQuery.isLoading || habsQuery.isLoading) {
     return (
@@ -173,7 +181,7 @@ export function AuthorityReportsPage() {
       </Card>
 
       {/* Optional ML Forecast Card (fails gracefully if /api/ml/* is unavailable) */}
-      <MlNowcastPanel district="Kolhapur" hazard="flood" />
+      <MlNowcastPanel district={activeMlDistrict} hazard={activeMlHazard} />
 
       {/* Model Validation (Honest Time-Split Backtest) */}
       {validationQuery.data && (

@@ -1,4 +1,5 @@
-import { useEffect, useMemo } from 'react';
+
+import { useEffect, useMemo, useRef } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { USE_MOCK } from '@/config/env';
 import {
@@ -17,16 +18,30 @@ export function useAlerts(onPushAlert?: (alert: Alert) => void) {
   const addCustomAlert = useAppStore((s) => s.addCustomAlert);
   const queryClient = useQueryClient();
 
+  const onPushAlertRef = useRef(onPushAlert);
+
+  useEffect(() => {
+    onPushAlertRef.current = onPushAlert;
+  }, [onPushAlert]);
+
   const query = useQuery({
     queryKey: ['alerts'],
     queryFn: async () => {
       try {
         const data = await getActiveAlerts();
-        localStorage.setItem(ALERTS_CACHE_KEY, JSON.stringify(data));
+        try {
+          localStorage.setItem(ALERTS_CACHE_KEY, JSON.stringify(data));
+        } catch {
+          // ignore storage quota/privacy restrictions
+        }
         return data;
       } catch (err) {
-        const cached = localStorage.getItem(ALERTS_CACHE_KEY);
-        if (cached) return JSON.parse(cached) as Alert[];
+        try {
+          const cached = localStorage.getItem(ALERTS_CACHE_KEY);
+          if (cached) return JSON.parse(cached) as Alert[];
+        } catch {
+          // ignore corrupted cache and surface original error
+        }
         throw err;
       }
     },
@@ -37,10 +52,11 @@ export function useAlerts(onPushAlert?: (alert: Alert) => void) {
   useEffect(() => {
     const unsubscribe = subscribeAlerts((incoming) => {
       addCustomAlert(incoming);
-      onPushAlert?.(incoming);
+      onPushAlertRef.current?.(incoming);
     }, 60000);
+
     return unsubscribe;
-  }, [addCustomAlert, onPushAlert]);
+  }, [addCustomAlert]);
 
   const combinedAlerts = useMemo(() => {
     const base = query.data ?? [];
@@ -49,18 +65,22 @@ export function useAlerts(onPushAlert?: (alert: Alert) => void) {
     const validCustom = USE_MOCK
       ? customAlerts
       : customAlerts.filter(
-          (a) =>
-            !a.id.startsWith('ALT-LIVE-') &&
-            !a.title.includes('Jiadhal') &&
-            !a.affectedZoneIds.some((z) => z.startsWith('Z-')),
-        );
+        (a) =>
+          !a.id.startsWith('ALT-LIVE-') &&
+          !a.title.includes('Jiadhal') &&
+          !a.affectedZoneIds.some((z) => z.startsWith('Z-')),
+      );
+
     for (const a of [...validCustom, ...base]) {
       if (!seen.has(a.id)) {
         seen.add(a.id);
         merged.push(a);
       }
     }
-    return merged.sort((a, b) => new Date(b.issuedAt).getTime() - new Date(a.issuedAt).getTime());
+
+    return merged.sort(
+      (a, b) => new Date(b.issuedAt).getTime() - new Date(a.issuedAt).getTime(),
+    );
   }, [customAlerts, query.data]);
 
   const broadcastMutation = useMutation({

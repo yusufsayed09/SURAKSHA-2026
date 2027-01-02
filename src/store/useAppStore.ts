@@ -189,7 +189,13 @@ export const useAppStore = create<AppState>()(
             [layer]: !state.layerVisibility[layer],
           },
         })),
-      addCustomAlert: (alert) => set((state) => ({ customAlerts: [alert, ...state.customAlerts] })),
+      addCustomAlert: (alert) =>
+        set((state) => ({
+          customAlerts: [alert, ...state.customAlerts.filter((a) => a.id !== alert.id)].slice(
+            0,
+            50,
+          ),
+        })),
       addSafetySubmission: (entry) =>
         set((state) => ({
           safetySubmissions: [entry, ...state.safetySubmissions].slice(0, 20),

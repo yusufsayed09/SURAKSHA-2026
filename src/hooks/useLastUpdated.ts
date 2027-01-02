@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+
+import { useCallback, useSyncExternalStore } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 
 /**
@@ -7,31 +8,24 @@ import { useQueryClient } from '@tanstack/react-query';
 export function useLastDataUpdatedAt(): number | null {
   const queryClient = useQueryClient();
 
-  const [lastUpdated, setLastUpdated] = useState<number | null>(() => {
+  const subscribe = useCallback(
+    (onStoreChange: () => void) => {
+      return queryClient
+        .getQueryCache()
+        .subscribe(() => onStoreChange());
+    },
+    [queryClient],
+  );
+
+  const getSnapshot = useCallback((): number | null => {
     const timestamps = queryClient
       .getQueryCache()
       .getAll()
-      .map((q) => q.state.dataUpdatedAt)
-      .filter((ts) => ts > 0);
+      .map((query) => query.state.dataUpdatedAt)
+      .filter((timestamp) => timestamp > 0);
+
     return timestamps.length > 0 ? Math.max(...timestamps) : null;
-  });
-
-  useEffect(() => {
-    const syncLatest = () => {
-      const timestamps = queryClient
-        .getQueryCache()
-        .getAll()
-        .map((q) => q.state.dataUpdatedAt)
-        .filter((ts) => ts > 0);
-      if (timestamps.length > 0) {
-        const latest = Math.max(...timestamps);
-        setLastUpdated((prev) => (prev === latest ? prev : latest));
-      }
-    };
-
-    syncLatest();
-    return queryClient.getQueryCache().subscribe(syncLatest);
   }, [queryClient]);
 
-  return lastUpdated;
+  return useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
 }

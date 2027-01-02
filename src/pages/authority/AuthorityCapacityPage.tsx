@@ -38,6 +38,7 @@ export function AuthorityCapacityPage() {
   const selectedRegion = useAppStore((s) => s.selectedRegion);
   const setSelectedRegion = useAppStore((s) => s.setSelectedRegion);
   const [selectedZoneFilter, setSelectedZoneFilter] = useState<string>('ALL');
+  const [selectedStateFilter, setSelectedStateFilter] = useState<string>('ALL');
   const [showAllShelters, setShowAllShelters] = useState(false);
   const [intakeMessage, setIntakeMessage] = useState<string | null>(null);
   const [intakingId, setIntakingId] = useState<string | null>(null);
@@ -55,8 +56,13 @@ export function AuthorityCapacityPage() {
   const states = useMemo(() => Array.from(new Set(zones.map((z) => z.state))), [zones]);
 
   const filteredZones = useMemo(
-    () => zones.filter((z) => matchesAuthorityRegion(z, selectedRegion)),
-    [zones, selectedRegion],
+    () =>
+      zones.filter((z) =>
+        selectedStateFilter !== 'ALL'
+          ? z.state === selectedStateFilter
+          : matchesAuthorityRegion(z, selectedRegion),
+      ),
+    [zones, selectedRegion, selectedStateFilter],
   );
 
   const chartData = useMemo(
@@ -72,8 +78,13 @@ export function AuthorityCapacityPage() {
   );
 
   const filteredShelters = useMemo(
-    () => shelters.filter((s) => matchesAuthorityRegion(s, selectedRegion)),
-    [shelters, selectedRegion],
+    () =>
+      shelters.filter((s) =>
+        selectedStateFilter !== 'ALL'
+          ? s.state === selectedStateFilter
+          : matchesAuthorityRegion(s, selectedRegion),
+      ),
+    [shelters, selectedRegion, selectedStateFilter],
   );
 
   const filteredHabs = useMemo(
@@ -193,10 +204,13 @@ export function AuthorityCapacityPage() {
 
         <select
           aria-label="Filter by state"
-          value={selectedRegion}
+          value={selectedStateFilter}
           onChange={(e) => {
             const val = e.target.value;
-            if (isAuthorityRegionKey(val)) {
+            setSelectedStateFilter(val);
+            if (val === 'ALL') {
+              setSelectedRegion('ALL');
+            } else if (isAuthorityRegionKey(val)) {
               setSelectedRegion(val as AuthorityRegionKey);
             }
             setSelectedZoneFilter('ALL');

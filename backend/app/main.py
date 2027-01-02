@@ -1,5 +1,6 @@
 import asyncio
 import json
+import time
 from contextlib import asynccontextmanager, suppress
 from typing import Any, Optional
 from uuid import uuid4
@@ -132,6 +133,7 @@ def list_sources(db: Session = Depends(get_db)) -> list[dict[str, Any]]:
 @app.get("/api/zones")
 def get_zones(
     hazards: str | None = Query(default=None),
+    hazard: str | None = Query(default=None),
     riskLevel: str | None = Query(default=None),
     state: str | None = Query(default=None),
     district: str | None = Query(default=None),
@@ -140,7 +142,7 @@ def get_zones(
 ) -> list[dict[str, Any]]:
     return list_zones_contract(
         db,
-        hazards=hazards,
+        hazards=hazards or hazard,
         risk_level=riskLevel,
         state=state,
         district=district,
@@ -325,7 +327,7 @@ async def create_alert(body: AlertCreateBody, db: Session = Depends(get_db)) -> 
         sev = "moderate"
 
     alert = Alert(
-        id=f"alert-{int(asyncio.get_event_loop().time() * 1000)}",
+        id=f"alert-{int(time.time() * 1000)}-{uuid4().hex[:6]}",
         zone_id=primary_zone_id,
         zone_name=zone_name,
         hazard_type=hz,
@@ -516,7 +518,7 @@ def patch_resource(
         raise HTTPException(status_code=404, detail=f"Resource '{resource_id}' not found")
     if body.available is not None:
         res.available = body.available
-    if body.assignedZoneId is not None:
+    if "assignedZoneId" in body.model_fields_set:
         res.assigned_zone_id = body.assignedZoneId
     db.commit()
     return {
@@ -560,6 +562,18 @@ def get_rehabilitation(
     return [rehab_to_contract(r) for r in q.all()]
 
 
+_VALID_REHAB_STAGES = {
+    "evacuated",
+    "in_camp",
+    "temporary_housing",
+    "permanent_rehabilitation",
+    "assessment",
+    "site_selected",
+    "in_progress",
+    "completed",
+}
+
+
 class CreateRehabGroupBody(BaseModel):
     communityName: str
     zoneId: str
@@ -580,6 +594,8 @@ def create_rehab_group(
     body: CreateRehabGroupBody,
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
+    if body.stage not in _VALID_REHAB_STAGES:
+        raise HTTPException(status_code=422, detail=f"Invalid stage '{body.stage}'")
     group_id = f"rehab-live-{uuid4().hex[:8]}"
     now_ts = utc_now_iso()
     rec = RehabilitationRecord(
@@ -623,6 +639,8 @@ def patch_rehabilitation_stage(
     body: RehabPatchBody,
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
+    if body.stage not in _VALID_REHAB_STAGES:
+        raise HTTPException(status_code=422, detail=f"Invalid stage '{body.stage}'")
     rec = db.get(RehabilitationRecord, group_id)
     if not rec:
         raise HTTPException(status_code=404, detail=f"Rehabilitation record '{group_id}' not found")

@@ -1,3 +1,4 @@
+
 import { isEffectiveMockMode } from '@/config/env';
 import alertsMock from '@/mocks/alerts.json';
 import { AlertSchema, validateArrayWithWarnings, validateItem } from '@/schemas/apiSchemas';
@@ -165,61 +166,134 @@ export async function broadcastAlert(input: BroadcastAlertInput): Promise<Alert>
 }
 
 /**
+ * Shared live WebSocket connection for all alert subscribers.
+ */
+const alertSubscribers = new Set<(alert: Alert) => void>();
+
+let sharedAlertSocket: WebSocket | null = null;
+let sharedReconnectTimer: number | null = null;
+let sharedIdleCloseTimer: number | null = null;
+
+function connectSharedAlertSocket(): void {
+  if (alertSubscribers.size === 0) return;
+
+  if (sharedIdleCloseTimer !== null) {
+    window.clearTimeout(sharedIdleCloseTimer);
+    sharedIdleCloseTimer = null;
+  }
+
+  if (
+    sharedAlertSocket &&
+    (sharedAlertSocket.readyState === WebSocket.CONNECTING ||
+      sharedAlertSocket.readyState === WebSocket.OPEN)
+  ) {
+    return;
+  }
+
+  if (sharedReconnectTimer !== null) {
+    window.clearTimeout(sharedReconnectTimer);
+    sharedReconnectTimer = null;
+  }
+
+  try {
+    const wsUrl = `${getWsBaseUrl()}/ws/alerts`;
+    const socket = new WebSocket(wsUrl);
+
+    sharedAlertSocket = socket;
+
+    socket.onmessage = (event) => {
+      try {
+        const parsedJson = JSON.parse(String(event.data));
+        const validated = AlertSchema.safeParse(parsedJson);
+
+        if (validated.success) {
+          alertSubscribers.forEach((callback) => {
+            try {
+              callback(validated.data);
+            } catch (err) {
+              console.error('[SURAKSHA WS] Alert subscriber failed:', err);
+            }
+          });
+        } else {
+          console.warn(
+            '[SURAKSHA Validation] Skipping invalid WS alert:',
+            validated.error.issues,
+          );
+        }
+      } catch (err) {
+        console.warn('[SURAKSHA WS] Ignoring malformed JSON alert payload:', err);
+      }
+    };
+
+    socket.onerror = () => {
+      console.warn(
+        '[SURAKSHA WS] WebSocket connection error on /ws/alerts; will reconnect in 10s.',
+      );
+    };
+
+    socket.onclose = () => {
+      if (sharedAlertSocket === socket) {
+        sharedAlertSocket = null;
+      }
+
+      if (alertSubscribers.size > 0 && sharedReconnectTimer === null) {
+        sharedReconnectTimer = window.setTimeout(() => {
+          sharedReconnectTimer = null;
+          connectSharedAlertSocket();
+        }, 10000);
+      }
+    };
+  } catch (err) {
+    console.warn('[SURAKSHA WS] Failed to initialize WebSocket:', err);
+
+    if (alertSubscribers.size > 0 && sharedReconnectTimer === null) {
+      sharedReconnectTimer = window.setTimeout(() => {
+        sharedReconnectTimer = null;
+        connectSharedAlertSocket();
+      }, 10000);
+    }
+  }
+}
+
+/**
  * Subscribes to live alert pushes.
- * Mock mode: pushes a simulated alert roughly every 60s.
- * Real backend: connects via WebSocket to WS /ws/alerts, falling back to simulated pushes if WS fails.
+ * Mock mode: pushes simulated alerts.
+ * Real backend: shares one WebSocket connection between subscribers.
  */
 export function subscribeAlerts(callback: (alert: Alert) => void, intervalMs = 60000): () => void {
   if (isEffectiveMockMode()) {
     return startSimulatedPushTimer(callback, intervalMs);
   }
 
-  let closedIntentionally = false;
-  let ws: WebSocket | null = null;
-  let reconnectTimer: number | null = null;
+  alertSubscribers.add(callback);
 
-  const connectWs = () => {
-    if (closedIntentionally) return;
-    try {
-      const wsUrl = `${getWsBaseUrl()}/ws/alerts`;
-      ws = new WebSocket(wsUrl);
-      ws.onmessage = (event) => {
-        try {
-          const parsedJson = JSON.parse(String(event.data));
-          const validated = AlertSchema.safeParse(parsedJson);
-          if (validated.success) {
-            callback(validated.data);
-          } else {
-            console.warn('[SURAKSHA Validation] Skipping invalid WS alert:', validated.error.issues);
-          }
-        } catch (err) {
-          console.warn('[SURAKSHA WS] Ignoring malformed JSON alert payload:', err);
-        }
-      };
-      ws.onerror = () => {
-        // In live mode, never inject fake mock push alerts
-        console.warn('[SURAKSHA WS] WebSocket connection error on /ws/alerts; will reconnect in 10s.');
-      };
-      ws.onclose = () => {
-        if (!closedIntentionally) {
-          reconnectTimer = window.setTimeout(connectWs, 10000);
-        }
-      };
-    } catch (err) {
-      console.warn('[SURAKSHA WS] Failed to initialize WebSocket:', err);
-      if (!closedIntentionally) {
-        reconnectTimer = window.setTimeout(connectWs, 10000);
-      }
-    }
-  };
-
-  connectWs();
+  connectSharedAlertSocket();
 
   return () => {
-    closedIntentionally = true;
-    if (reconnectTimer !== null) window.clearTimeout(reconnectTimer);
-    if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) {
-      ws.close();
+    alertSubscribers.delete(callback);
+
+    // Keep a connecting socket alive so a new subscriber can reuse it.
+    // This also avoids unnecessary closures during React Strict Mode.
+    if (alertSubscribers.size === 0) {
+      if (sharedReconnectTimer !== null) {
+        window.clearTimeout(sharedReconnectTimer);
+        sharedReconnectTimer = null;
+      }
+      if (sharedIdleCloseTimer === null && sharedAlertSocket) {
+        sharedIdleCloseTimer = window.setTimeout(() => {
+          sharedIdleCloseTimer = null;
+          if (alertSubscribers.size === 0 && sharedAlertSocket) {
+            const socketToClose = sharedAlertSocket;
+            sharedAlertSocket = null;
+            if (
+              socketToClose.readyState === WebSocket.OPEN ||
+              socketToClose.readyState === WebSocket.CONNECTING
+            ) {
+              socketToClose.close();
+            }
+          }
+        }, 2000);
+      }
     }
   };
 }

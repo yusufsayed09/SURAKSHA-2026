@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react';
 import { BellRing, CheckCircle2, Loader2, Radio, Send, Smartphone } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ALL_HAZARD_TYPES, HAZARDS } from '@/config/hazards';
+import { AUTHORITY_REGIONS, isAuthorityRegionKey } from '@/config/regions';
 import { RISK_ORDER } from '@/config/riskLevels';
 import { useAlerts } from '@/hooks/useAlerts';
 import { useZones } from '@/hooks/useZones';
+import { useAppStore } from '@/store/useAppStore';
 import { toFriendlyError } from '@/lib/errors';
 import { toast } from '@/lib/toast';
 import type { AlertChannel, AppLanguage, HazardType, RiskLevel } from '@/types';
@@ -31,6 +33,12 @@ export function AuthorityAlertsPage() {
   const { t } = useTranslation();
   const zonesQuery = useZones();
   const alertsQuery = useAlerts();
+  const selectedRegion = useAppStore((s) => s.selectedRegion);
+  const activeMlDistrict = isAuthorityRegionKey(selectedRegion)
+    ? (AUTHORITY_REGIONS[selectedRegion].districtName ?? 'Kodagu')
+    : 'Kodagu';
+  const activeMlHazard: 'flood' | 'landslide' =
+    activeMlDistrict === 'Kolhapur' ? 'flood' : 'landslide';
   const zones = zonesQuery.data;
   const alerts = alertsQuery.data;
   const { broadcastAlert } = alertsQuery;
@@ -130,7 +138,7 @@ export function AuthorityAlertsPage() {
         />
       </div>
 
-      <MlNowcastPanel district="Kodagu" hazard="landslide" />
+      <MlNowcastPanel district={activeMlDistrict} hazard={activeMlHazard} />
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         {/* Broadcast Form */}
